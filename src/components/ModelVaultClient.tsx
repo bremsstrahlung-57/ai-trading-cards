@@ -1,0 +1,345 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import {
+  Clock,
+  Info,
+  LayoutGrid,
+  RotateCcw,
+  Search,
+  Layers2,
+} from "lucide-react";
+import type { AiModelCard, CardTier, ProviderId } from "@/types/model";
+import { PROVIDER_THEMES, TIER_META } from "@/lib/model-utils";
+import { ModelCardGrid } from "./ModelCardGrid";
+import { ModelInspectorModal } from "./ModelInspectorModal";
+import { CompareDeckDrawer } from "./CompareDeckDrawer";
+import { TimelineView } from "./TimelineView";
+
+interface ModelVaultClientProps {
+  models: AiModelCard[];
+}
+
+type SortKey =
+  | "power"
+  | "aa"
+  | "chronological"
+  | "newest"
+  | "context"
+  | "price";
+
+type ModalityFilter =
+  | "all"
+  | "image"
+  | "audio"
+  | "video"
+  | "file"
+  | "imggen"
+  | "reasoning";
+
+const TIER_ORDER: CardTier[] = ["mythic", "legendary", "epic", "rare", "origin"];
+
+export function ModelVaultClient({ models }: ModelVaultClientProps) {
+  const [search, setSearch] = useState("");
+  const [tierFilter, setTierFilter] = useState<CardTier | "all">("all");
+  const [providerFilter, setProviderFilter] = useState<ProviderId | "all">("all");
+  const [modalityFilter, setModalityFilter] = useState<ModalityFilter>("all");
+  const [weightsFilter, setWeightsFilter] = useState<"all" | "open" | "closed">("all");
+  const [sortBy, setSortBy] = useState<SortKey>("power");
+  const [viewMode, setViewMode] = useState<"grid" | "timeline">("grid");
+  const [showTierGuide, setShowTierGuide] = useState(false);
+
+  const [inspection, setInspection] = useState<{ model: AiModelCard; source?: DOMRect } | null>(null);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+
+  const providersInDeck = useMemo(() => {
+    const set = new Set(models.map((m) => m.provider));
+    return [...set].sort((a, b) =>
+      PROVIDER_THEMES[a].label.localeCompare(PROVIDER_THEMES[b].label)
+    );
+  }, [models]);
+
+  const tierCounts = useMemo(() => {
+    const counts: Record<CardTier, number> = {
+      mythic: 0,
+      legendary: 0,
+      epic: 0,
+      rare: 0,
+      origin: 0,
+    };
+    for (const m of models) counts[m.tier] += 1;
+    return counts;
+  }, [models]);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = models.filter((m) => {
+      if (tierFilter !== "all" && m.tier !== tierFilter) return false;
+      if (providerFilter !== "all" && m.provider !== providerFilter) return false;
+      if (weightsFilter === "open" && !m.isOpenWeight) return false;
+      if (weightsFilter === "closed" && m.isOpenWeight) return false;
+
+      if (modalityFilter !== "all") {
+        if (modalityFilter === "reasoning" && !m.isReasoning) return false;
+        if (modalityFilter === "imggen" && !m.outputModalities.includes("image"))
+          return false;
+        if (
+          modalityFilter !== "reasoning" &&
+          modalityFilter !== "imggen" &&
+          !m.inputModalities.includes(modalityFilter)
+        )
+          return false;
+      }
+
+      if (q) {
+        const hay = [
+          m.name,
+          m.id,
+          m.providerLabel,
+          m.parameters,
+          m.description,
+          ...m.highlights,
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    list.sort((a, b) => {
+      switch (sortBy) {
+        case "aa": {
+          const av = a.abilityScore ?? -1;
+          const bv = b.abilityScore ?? -1;
+          if (bv !== av) return bv - av;
+          return b.powerRating - a.powerRating;
+        }
+        case "chronological":
+          return a.releaseDate.localeCompare(b.releaseDate);
+        case "newest":
+          return b.releaseDate.localeCompare(a.releaseDate);
+        case "context":
+          return b.contextLength - a.contextLength;
+        case "price": {
+          const ap = a.pricingPerMillion?.input ?? 999999;
+          const bp = b.pricingPerMillion?.input ?? 999999;
+          return ap - bp;
+        }
+        case "power":
+        default: {
+          const tDiff =
+            TIER_META[b.tier].rankOrder - TIER_META[a.tier].rankOrder;
+          if (tDiff !== 0) return tDiff;
+          if (b.powerRating !== a.powerRating)
+            return b.powerRating - a.powerRating;
+          return b.releaseDate.localeCompare(a.releaseDate);
+        }
+      }
+    });
+
+    return list;
+  }, [
+    models,
+    search,
+    tierFilter,
+    providerFilter,
+    modalityFilter,
+    weightsFilter,
+    sortBy,
+  ]);
+
+  const comparedModels = useMemo(
+    () =>
+      compareIds
+        .map((id) => models.find((m) => m.id === id))
+        .filter((m): m is AiModelCard => Boolean(m)),
+    [compareIds, models]
+  );
+
+  const comparedSet = useMemo(() => new Set(compareIds), [compareIds]);
+
+  function toggleCompare(model: AiModelCard) {
+    setCompareIds((prev) => {
+      if (prev.includes(model.id)) {
+        return prev.filter((id) => id !== model.id);
+      }
+      if (prev.length >= 3) {
+        return [...prev.slice(1), model.id];
+      }
+      return [...prev, model.id];
+    });
+  }
+
+  function inspect(model: AiModelCard, source?: DOMRect) {
+    setInspection({ model, source });
+  }
+
+  function resetFilters() {
+    setSearch("");
+    setTierFilter("all");
+    setProviderFilter("all");
+    setModalityFilter("all");
+    setWeightsFilter("all");
+    setSortBy("power");
+  }
+
+  const hasActiveFilters = Boolean(
+    search || tierFilter !== "all" || providerFilter !== "all" ||
+    modalityFilter !== "all" || weightsFilter !== "all"
+  );
+
+  return (
+    <div className="vault">
+      <header className="vault-header vault-wrap">
+        <div className="vault-title">
+          <div>
+            <h1>ModelDex</h1>
+            <p>AI model trading cards</p>
+          </div>
+          <div className="vault-set">
+            <Layers2 size={24} aria-hidden="true" />
+            <span>{models.length} cards in the set</span>
+          </div>
+        </div>
+      </header>
+
+      <main className="vault-wrap vault-main">
+        <div className="collection-header">
+          <h2>{viewMode === "grid" ? "The collection" : "Release timeline"}</h2>
+          <div className="view-switch" role="group" aria-label="Collection view">
+            <button type="button" aria-pressed={viewMode === "grid"} onClick={() => setViewMode("grid")}>
+              <LayoutGrid size={16} aria-hidden="true" /> Cards
+            </button>
+            <button type="button" aria-pressed={viewMode === "timeline"} onClick={() => setViewMode("timeline")}>
+              <Clock size={16} aria-hidden="true" /> Timeline
+            </button>
+          </div>
+        </div>
+
+        <div className="tier-strip">
+          <div className="tier-filters" role="group" aria-label="Filter by card tier">
+            <button type="button" aria-pressed={tierFilter === "all"} onClick={() => setTierFilter("all")}>
+              All cards
+            </button>
+            {TIER_ORDER.map((tier) => (
+              <button
+                key={tier}
+                type="button"
+                aria-pressed={tierFilter === tier}
+                onClick={() => setTierFilter(tierFilter === tier ? "all" : tier)}
+              >
+                <span className="tier-dot" data-tier={tier} aria-hidden="true" />
+                {TIER_META[tier].label}
+                <span className="tier-count">{tierCounts[tier]}</span>
+              </button>
+            ))}
+          </div>
+          <button className="tier-guide-toggle" type="button" aria-expanded={showTierGuide} onClick={() => setShowTierGuide(!showTierGuide)}>
+            <Info size={16} aria-hidden="true" /> Tier guide
+          </button>
+        </div>
+
+        {showTierGuide && (
+          <dl className="tier-guide">
+            {TIER_ORDER.map((tier) => (
+              <div key={tier}>
+                <dt>{TIER_META[tier].label}</dt>
+                <dd>{TIER_META[tier].ruleSummary}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <div className="collection-controls">
+          <label className="collection-search">
+            <span className="sr-only">Search models</span>
+            <Search size={17} aria-hidden="true" />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search cards" />
+          </label>
+
+          <select aria-label="Filter by provider" value={providerFilter} onChange={(event) => setProviderFilter(event.target.value as ProviderId | "all")}>
+            <option value="all">All providers</option>
+            {providersInDeck.map((provider) => (
+              <option key={provider} value={provider}>{PROVIDER_THEMES[provider].label}</option>
+            ))}
+          </select>
+
+          <select aria-label="Filter by modality" value={modalityFilter} onChange={(event) => setModalityFilter(event.target.value as ModalityFilter)}>
+            <option value="all">All modalities</option>
+            <option value="image">Vision (image input)</option>
+            <option value="audio">Audio input</option>
+            <option value="video">Video input</option>
+            <option value="file">PDF / file input</option>
+            <option value="imggen">Image generation</option>
+            <option value="reasoning">Reasoning</option>
+          </select>
+
+          <select aria-label="Filter by model weights" value={weightsFilter} onChange={(event) => setWeightsFilter(event.target.value as "all" | "open" | "closed")}>
+            <option value="all">All weight types</option>
+            <option value="open">Open weight</option>
+            <option value="closed">Proprietary</option>
+          </select>
+
+          <select aria-label="Sort models" value={sortBy} onChange={(event) => setSortBy(event.target.value as SortKey)}>
+            <option value="power">Tier &amp; power</option>
+            <option value="aa">AA Index</option>
+            <option value="chronological">Oldest first</option>
+            <option value="newest">Newest first</option>
+            <option value="context">Context window</option>
+            <option value="price">Lowest API price</option>
+          </select>
+        </div>
+
+        <div className="collection-results">
+          <p role="status">{filtered.length} of {models.length} cards</p>
+          {hasActiveFilters && (
+            <button className="reset-filters" type="button" onClick={resetFilters}>
+              <RotateCcw size={14} aria-hidden="true" /> Reset filters
+            </button>
+          )}
+        </div>
+
+        {filtered.length === 0 ? (
+          <div className="collection-empty">
+            <p>No cards match those filters.</p>
+            <button type="button" onClick={resetFilters}>Clear filters</button>
+          </div>
+        ) : viewMode === "grid" ? (
+          <ModelCardGrid
+            models={filtered}
+            comparedIds={comparedSet}
+            onToggleCompare={toggleCompare}
+            onInspect={inspect}
+          />
+        ) : (
+          <TimelineView
+            models={filtered}
+            comparedIds={comparedSet}
+            onToggleCompare={toggleCompare}
+            onInspect={inspect}
+          />
+        )}
+      </main>
+
+      <footer className="vault-wrap vault-footer">
+        <a href="https://icons.lobehub.com/">Provider logos from LobeHub Icons</a>
+      </footer>
+
+      <ModelInspectorModal
+        model={inspection?.model ?? null}
+        source={inspection?.source}
+        isCompared={inspection ? comparedSet.has(inspection.model.id) : false}
+        onToggleCompare={toggleCompare}
+        onClose={() => setInspection(null)}
+      />
+
+      <CompareDeckDrawer
+        models={comparedModels}
+        onRemove={(id) => setCompareIds((previous) => previous.filter((item) => item !== id))}
+        onClear={() => setCompareIds([])}
+        onInspect={inspect}
+      />
+    </div>
+  );
+}

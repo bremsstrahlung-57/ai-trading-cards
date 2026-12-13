@@ -1,0 +1,5910 @@
+[
+  {
+    "cardNumber": "001",
+    "id": "openai/gpt-1",
+    "name": "GPT-1",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2018-06-11",
+    "year": 2018,
+    "era": "genesis",
+    "tier": "origin",
+    "tierReason": "Genesis Milestone — Original generative pre-trained transformer (2018)",
+    "description": "Improving Language Understanding by Generative Pre-Training. OpenAI's 12-layer decoder-only Transformer trained on BooksCorpus that sparked the GPT lineage.",
+    "abilityScore": null,
+    "powerRating": 18,
+    "contextLength": 512,
+    "maxOutputTokens": 512,
+    "parameters": "117M",
+    "parametersBillions": 0.117,
+    "architectureType": "Transformer",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "openai-community/openai-gpt",
+    "pricingPerMillion": null,
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "First GPT",
+      "117M Params",
+      "512 Context"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "002",
+    "id": "openai/gpt-2",
+    "name": "GPT-2",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2019-02-14",
+    "year": 2019,
+    "era": "genesis",
+    "tier": "origin",
+    "tierReason": "Genesis Milestone — Zero-shot multitask language modeling breakthrough (2019)",
+    "description": "Trained on WebText (40GB of internet text), GPT-2 XL demonstrated coherent multi-paragraph generation and zero-shot task transfer without task-specific fine-tuning.",
+    "abilityScore": null,
+    "powerRating": 24,
+    "contextLength": 1024,
+    "maxOutputTokens": 1024,
+    "parameters": "1.5B",
+    "parametersBillions": 1.5,
+    "architectureType": "Transformer",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "openai-community/gpt2-xl",
+    "pricingPerMillion": null,
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "Zero-Shot Pioneer",
+      "1.5B Open Weights",
+      "WebText"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "003",
+    "id": "openai/gpt-3",
+    "name": "GPT-3 (Davinci)",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2020-06-11",
+    "year": 2020,
+    "era": "genesis",
+    "tier": "origin",
+    "tierReason": "Genesis Milestone — Few-shot in-context learning & 175B scaling leap (2020)",
+    "description": "A 175-billion parameter autoregressive language model that proved few-shot prompting and emergent capabilities at scale, launching the modern LLM API era.",
+    "abilityScore": null,
+    "powerRating": 34,
+    "contextLength": 2048,
+    "maxOutputTokens": 2048,
+    "parameters": "175B",
+    "parametersBillions": 175,
+    "architectureType": "Dense",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 20,
+      "output": 20
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "Few-Shot Learning",
+      "175B Dense",
+      "API Era Birth"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "004",
+    "id": "openai/gpt-3.5-turbo-0613",
+    "name": "GPT-3.5 Turbo",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2022-11-30",
+    "year": 2022,
+    "era": "genesis",
+    "tier": "origin",
+    "tierReason": "Genesis Milestone — Powered the original ChatGPT viral breakthrough",
+    "description": "GPT-3.5 Turbo is OpenAI's fastest model. It can understand and generate natural language or code, and is optimized for chat and traditional completion tasks. Training data up to Sep 2021.",
+    "abilityScore": null,
+    "powerRating": 30,
+    "contextLength": 4095,
+    "maxOutputTokens": 3685,
+    "parameters": "~20B (Est.)",
+    "parametersBillions": 20,
+    "architectureType": "Dense",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 1,
+      "output": 2
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "ChatGPT Era",
+      "Fast & Cheap",
+      "RLHF Icon"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "005",
+    "id": "meta/llama-1-65b",
+    "name": "LLaMA 1 (65B)",
+    "provider": "meta",
+    "providerLabel": "Meta AI",
+    "releaseDate": "2023-02-24",
+    "year": 2023,
+    "era": "genesis",
+    "tier": "origin",
+    "tierReason": "Genesis Milestone — Ignited the open-weight LLM ecosystem (2023)",
+    "description": "Meta's foundational open-research Transformer trained on 1.4T tokens, proving smaller open models trained longer could rival giant proprietary models.",
+    "abilityScore": null,
+    "powerRating": 38,
+    "contextLength": 2048,
+    "maxOutputTokens": 2048,
+    "parameters": "65B",
+    "parametersBillions": 65,
+    "architectureType": "Dense",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": null,
+    "pricingPerMillion": null,
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "Open LLM Spark",
+      "65B Dense",
+      "1.4T Tokens"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "006",
+    "id": "anthropic/claude-1",
+    "name": "Claude 1",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2023-03-14",
+    "year": 2023,
+    "era": "genesis",
+    "tier": "origin",
+    "tierReason": "Genesis Milestone — Constitutional AI flagship debut (2023)",
+    "description": "Anthropic's inaugural public assistant trained with Constitutional AI (RLAIF) for helpful, honest, and harmless long-form dialogue and coding.",
+    "abilityScore": null,
+    "powerRating": 40,
+    "contextLength": 9000,
+    "maxOutputTokens": 4096,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 11.02,
+      "output": 32.68
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "Constitutional AI",
+      "Claude Debut",
+      "RLAIF"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "007",
+    "id": "openai/gpt-4",
+    "name": "GPT-4",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2023-03-14",
+    "year": 2023,
+    "era": "genesis",
+    "tier": "legendary",
+    "tierReason": "Legendary Milestone — Set the global bar for frontier reasoning in 2023",
+    "description": "OpenAI's flagship model, GPT-4 is a large-scale multimodal language model capable of solving difficult problems with greater accuracy than previous models due to its broader general knowledge and advanced reasoning...",
+    "abilityScore": null,
+    "powerRating": 76,
+    "contextLength": 8191,
+    "maxOutputTokens": 4096,
+    "parameters": "~1.8T MoE (Rumored)",
+    "parametersBillions": 1800,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 30,
+      "output": 60
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "2023 Benchmark King",
+      "Bar Exam Top 10%",
+      "8K Classic"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "008",
+    "id": "anthropic/claude-2",
+    "name": "Claude 2",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2023-07-11",
+    "year": 2023,
+    "era": "genesis",
+    "tier": "origin",
+    "tierReason": "Genesis Milestone — Pioneered 100K token context window (2023)",
+    "description": "Brought a groundbreaking 100K-token context window to mainstream AI, allowing entire books and codebases to be analyzed in a single prompt.",
+    "abilityScore": null,
+    "powerRating": 44,
+    "contextLength": 100000,
+    "maxOutputTokens": 4096,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 8,
+      "output": 24
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "100K Context Pioneer",
+      "Coding Jump",
+      "Long Document"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "009",
+    "id": "meta/llama-2-70b",
+    "name": "Llama 2 (70B)",
+    "provider": "meta",
+    "providerLabel": "Meta AI",
+    "releaseDate": "2023-07-18",
+    "year": 2023,
+    "era": "genesis",
+    "tier": "origin",
+    "tierReason": "Genesis Milestone — First commercially permissive frontier open weights (2023)",
+    "description": "Trained on 2T tokens with Grouped-Query Attention and RLHF, Llama 2 70B became the commercial standard for self-hosted open-weight AI.",
+    "abilityScore": null,
+    "powerRating": 43,
+    "contextLength": 4096,
+    "maxOutputTokens": 4096,
+    "parameters": "70B",
+    "parametersBillions": 70,
+    "architectureType": "Dense",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "meta-llama/Llama-2-70b-chat-hf",
+    "pricingPerMillion": null,
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "Commercial Open Weights",
+      "70B GQA",
+      "RLHF"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "010",
+    "id": "mistral/mistral-7b",
+    "name": "Mistral 7B",
+    "provider": "mistral",
+    "providerLabel": "Mistral AI",
+    "releaseDate": "2023-09-27",
+    "year": 2023,
+    "era": "genesis",
+    "tier": "origin",
+    "tierReason": "Genesis Milestone — Apache 2.0 efficiency icon (2023)",
+    "description": "Outperformed Llama 2 13B across benchmarks with just 7.3B parameters using Sliding Window Attention and Grouped-Query Attention.",
+    "abilityScore": null,
+    "powerRating": 41,
+    "contextLength": 32768,
+    "maxOutputTokens": 8192,
+    "parameters": "7.3B",
+    "parametersBillions": 7.3,
+    "architectureType": "Dense",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "mistralai/Mistral-7B-v0.1",
+    "pricingPerMillion": null,
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "Apache 2.0",
+      "7.3B Punching Up",
+      "Sliding Window"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "011",
+    "id": "mistral/mixtral-8x7b",
+    "name": "Mixtral 8x7B",
+    "provider": "mistral",
+    "providerLabel": "Mistral AI",
+    "releaseDate": "2023-12-11",
+    "year": 2023,
+    "era": "genesis",
+    "tier": "origin",
+    "tierReason": "Genesis Milestone — Popularized open-weight Sparse MoE (2023)",
+    "description": "Sparse Mixture-of-Experts model with 46.7B total parameters and only 12.9B active per token, proving MoE could deliver GPT-3.5-class quality at 6x faster inference.",
+    "abilityScore": null,
+    "powerRating": 48,
+    "contextLength": 32768,
+    "maxOutputTokens": 8192,
+    "parameters": "46.7B (12.9B active MoE)",
+    "parametersBillions": 46.7,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+    "pricingPerMillion": null,
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "Sparse MoE Icon",
+      "12.9B Active",
+      "Apache 2.0"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "012",
+    "id": "google/gemini-1.5-pro",
+    "name": "Gemini 1.5 Pro",
+    "provider": "google",
+    "providerLabel": "Google DeepMind",
+    "releaseDate": "2024-02-15",
+    "year": 2024,
+    "era": "multimodal",
+    "tier": "legendary",
+    "tierReason": "Legendary Milestone — First 2M-token native audio/video/text context",
+    "description": "A sparse MoE multimodal model from Google DeepMind that shattered context barriers with up to 2 million tokens across video, audio, codebases, and documents.",
+    "abilityScore": null,
+    "powerRating": 66,
+    "contextLength": 2000000,
+    "maxOutputTokens": 8192,
+    "parameters": "Undisclosed (MoE)",
+    "parametersBillions": null,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 1.25,
+      "output": 5
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "2M Context Pioneer",
+      "Native Video+Audio",
+      "MoE"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "013",
+    "id": "anthropic/claude-3-opus",
+    "name": "Claude 3 Opus",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2024-03-04",
+    "year": 2024,
+    "era": "multimodal",
+    "tier": "legendary",
+    "tierReason": "Legendary Milestone — First model to dethrone GPT-4 on Chatbot Arena",
+    "description": "Anthropic's multimodal flagship of early 2024, widely praised for nuanced prose, deep comprehension, and toppling GPT-4's year-long leaderboard reign.",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 200000,
+    "maxOutputTokens": 4096,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 15,
+      "output": 75
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "Arena #1 2024",
+      "200K Vision",
+      "Expressive Prose"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "014",
+    "id": "mistralai/mixtral-8x22b-instruct",
+    "name": "Mixtral 8x22B",
+    "provider": "mistral",
+    "providerLabel": "Mistral AI",
+    "releaseDate": "2024-04-17",
+    "year": 2024,
+    "era": "multimodal",
+    "tier": "rare",
+    "tierReason": "Rare Open Classic — 141B sparse MoE flagship of spring 2024",
+    "description": "Mistral's official instruct fine-tuned version of Mixtral 8x22B. It uses 39B active parameters out of 141B, offering unparalleled cost efficiency for its size. Its strengths include: - strong math, coding,...",
+    "abilityScore": null,
+    "powerRating": 50,
+    "contextLength": 65536,
+    "maxOutputTokens": 52428,
+    "parameters": "141B (39B active MoE)",
+    "parametersBillions": 141,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "mistralai/Mixtral-8x22B-Instruct-v0.1",
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 6
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "141B / 39B Active",
+      "Apache 2.0",
+      "Function Calling"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "015",
+    "id": "openai/gpt-4o",
+    "name": "GPT-4o",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2024-05-13",
+    "year": 2024,
+    "era": "multimodal",
+    "tier": "legendary",
+    "tierReason": "Legendary Milestone — First native omni-modal flagship from OpenAI",
+    "description": "GPT-4o (\"o\" for \"omni\") is OpenAI's latest AI model, supporting both text and image inputs with text outputs. It maintains the intelligence level of GPT-4 Turbo while being twice as...",
+    "abilityScore": null,
+    "powerRating": 76,
+    "contextLength": 128000,
+    "maxOutputTokens": 16384,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 2.5,
+      "output": 10
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [
+      {
+        "category": "3d",
+        "elo": 833,
+        "rank": 136,
+        "winRate": 39.2
+      },
+      {
+        "category": "dataviz",
+        "elo": 858,
+        "rank": 141,
+        "winRate": 36
+      },
+      {
+        "category": "uicomponent",
+        "elo": 869,
+        "rank": 143,
+        "winRate": 38.1
+      },
+      {
+        "category": "gamedev",
+        "elo": 877,
+        "rank": 144,
+        "winRate": 42.3
+      },
+      {
+        "category": "codecategories",
+        "elo": 902,
+        "rank": 148,
+        "winRate": 34.8
+      }
+    ],
+    "highlights": [
+      "Omni-Modal",
+      "128K Context",
+      "2x Speed"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "016",
+    "id": "anthropic/claude-3.5-sonnet",
+    "name": "Claude 3.5 Sonnet",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2024-06-20",
+    "year": 2024,
+    "era": "multimodal",
+    "tier": "legendary",
+    "tierReason": "Legendary Milestone — Defined the 2024 coding & computer-use standard",
+    "description": "Became the developer favorite of 2024 with Artifacts, industry-leading SWE-bench coding scores, and Anthropic's first Computer Use capability.",
+    "abilityScore": null,
+    "powerRating": 70,
+    "contextLength": 200000,
+    "maxOutputTokens": 8192,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 3,
+      "output": 15
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "Coding Crown 2024",
+      "Computer Use",
+      "200K Vision"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "017",
+    "id": "google/gemma-2-27b-it",
+    "name": "Gemma 2 (27B)",
+    "provider": "google",
+    "providerLabel": "Google DeepMind",
+    "releaseDate": "2024-06-27",
+    "year": 2024,
+    "era": "multimodal",
+    "tier": "rare",
+    "tierReason": "Rare Open-Weight — High-efficiency single-GPU Google open model",
+    "description": "Gemma 2 27B by Google is an open model built from the same research and technology used to create the Gemini models. Gemma models are well-suited for a variety of...",
+    "abilityScore": null,
+    "powerRating": 50,
+    "contextLength": 8192,
+    "maxOutputTokens": 2048,
+    "parameters": "27B",
+    "parametersBillions": 27,
+    "architectureType": "Dense",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "google/gemma-2-27b-it",
+    "pricingPerMillion": {
+      "input": 0.65,
+      "output": 0.65
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "27B Dense",
+      "Open Weights",
+      "Distilled"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "018",
+    "id": "openai/gpt-4o-mini",
+    "name": "GPT-4o Mini",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2024-07-18",
+    "year": 2024,
+    "era": "multimodal",
+    "tier": "rare",
+    "tierReason": "Rare Efficiency — Ubiquitous ultra-low-cost multimodal workhorse",
+    "description": "GPT-4o mini is OpenAI's newest model after GPT-4 Omni, supporting both text and image inputs with text outputs. As their most advanced small model, it is many multiples more affordable...",
+    "abilityScore": null,
+    "powerRating": 50,
+    "contextLength": 128000,
+    "maxOutputTokens": 16384,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 0.15,
+      "output": 0.6
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "Cost Disruptor",
+      "128K Vision",
+      "High Throughput"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "019",
+    "id": "meta/llama-3.1-405b",
+    "name": "Llama 3.1 (405B)",
+    "provider": "meta",
+    "providerLabel": "Meta AI",
+    "releaseDate": "2024-07-23",
+    "year": 2024,
+    "era": "multimodal",
+    "tier": "legendary",
+    "tierReason": "Legendary Milestone — First frontier-class 405B open-weight dense model",
+    "description": "Trained on 15T+ tokens with 16K H100 GPUs, Llama 3.1 405B brought open weights to parity with closed frontier models for synthetic data and distillation.",
+    "abilityScore": null,
+    "powerRating": 67,
+    "contextLength": 131072,
+    "maxOutputTokens": 8192,
+    "parameters": "405B",
+    "parametersBillions": 405,
+    "architectureType": "Dense",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "meta-llama/Meta-Llama-3.1-405B-Instruct",
+    "pricingPerMillion": null,
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "405B Open Frontier",
+      "128K Context",
+      "15T Tokens"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "020",
+    "id": "meta-llama/llama-3.1-70b-instruct",
+    "name": "Llama 3.1 (70B)",
+    "provider": "meta",
+    "providerLabel": "Meta AI",
+    "releaseDate": "2024-07-23",
+    "year": 2024,
+    "era": "multimodal",
+    "tier": "rare",
+    "tierReason": "Rare Open Classic — Widely deployed 70B open-weight workhorse",
+    "description": "Meta's latest class of model (Llama 3.1) launched with a variety of sizes & flavors. This 70B instruct-tuned version is optimized for high quality dialogue usecases. It has demonstrated strong...",
+    "abilityScore": null,
+    "powerRating": 50,
+    "contextLength": 131072,
+    "maxOutputTokens": 8192,
+    "parameters": "70B",
+    "parametersBillions": 70,
+    "architectureType": "Dense",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "meta-llama/Meta-Llama-3.1-70B-Instruct",
+    "pricingPerMillion": {
+      "input": 0.72,
+      "output": 0.72
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "70B Open Standard",
+      "128K Context",
+      "Multilingual"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "021",
+    "id": "openai/o1",
+    "name": "OpenAI o1",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2024-09-12",
+    "year": 2024,
+    "era": "reasoning",
+    "tier": "legendary",
+    "tierReason": "Legendary Milestone — Launched the test-time compute & RL reasoning paradigm",
+    "description": "Introduced reinforcement-learned chain-of-thought reasoning at inference time, unlocking massive leaps on AIME math, IOI coding, and PhD-level science.",
+    "abilityScore": null,
+    "powerRating": 74,
+    "contextLength": 200000,
+    "maxOutputTokens": 100000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 15,
+      "output": 60
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "Reasoning Era Birth",
+      "Test-Time Compute",
+      "100K Output"
+    ],
+    "source": "historical"
+  },
+  {
+    "cardNumber": "022",
+    "id": "qwen/qwen-2.5-72b-instruct",
+    "name": "Qwen 2.5 (72B)",
+    "provider": "qwen",
+    "providerLabel": "Alibaba Qwen",
+    "releaseDate": "2024-09-19",
+    "year": 2024,
+    "era": "multimodal",
+    "tier": "rare",
+    "tierReason": "Rare Open Classic — Dominant 2024 open-weight multilingual & math model",
+    "description": "Qwen2.5 72B is the latest series of Qwen large language models. Qwen2.5 brings the following improvements upon Qwen2: - Significantly more knowledge and has greatly improved capabilities in coding and...",
+    "abilityScore": null,
+    "powerRating": 50,
+    "contextLength": 32768,
+    "maxOutputTokens": 16384,
+    "parameters": "72B",
+    "parametersBillions": 72,
+    "architectureType": "Dense",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "Qwen/Qwen2.5-72B-Instruct",
+    "pricingPerMillion": {
+      "input": 0.36,
+      "output": 0.4
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "72B Dense",
+      "18T Tokens",
+      "Open Weights"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "023",
+    "id": "meta-llama/llama-3.3-70b-instruct",
+    "name": "Llama 3.3 (70B)",
+    "provider": "meta",
+    "providerLabel": "Meta AI",
+    "releaseDate": "2024-12-06",
+    "year": 2024,
+    "era": "multimodal",
+    "tier": "rare",
+    "tierReason": "Rare Efficiency — 405B-class performance packed into 70B weights",
+    "description": "The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out). The Llama 3.3 instruction tuned text only model...",
+    "abilityScore": null,
+    "powerRating": 50,
+    "contextLength": 131072,
+    "maxOutputTokens": 32768,
+    "parameters": "70B",
+    "parametersBillions": 70,
+    "architectureType": "Dense",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "meta-llama/Llama-3.3-70B-Instruct",
+    "pricingPerMillion": {
+      "input": 0.59,
+      "output": 0.79
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 38.9
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "70B = 405B Perf",
+      "128K Context",
+      "Open Weights"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "024",
+    "id": "deepseek/deepseek-chat",
+    "name": "DeepSeek V3",
+    "provider": "deepseek",
+    "providerLabel": "DeepSeek",
+    "releaseDate": "2024-12-26",
+    "year": 2024,
+    "era": "multimodal",
+    "tier": "epic",
+    "tierReason": "Epic Open-Weight — $5.5M training shockwave with 671B MLA MoE",
+    "description": "DeepSeek-V3 is the latest model from the DeepSeek team, building upon the instruction following and coding abilities of the previous versions. Pre-trained on nearly 15 trillion tokens, the reported evaluations...",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 163840,
+    "maxOutputTokens": 16000,
+    "parameters": "671B (37B active MoE)",
+    "parametersBillions": 671,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "deepseek-ai/DeepSeek-V3",
+    "pricingPerMillion": {
+      "input": 0.257,
+      "output": 1.029
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [
+      {
+        "category": "svg",
+        "elo": 1017,
+        "rank": 99,
+        "winRate": 38.8
+      },
+      {
+        "category": "3d",
+        "elo": 1051,
+        "rank": 106,
+        "winRate": 50.5
+      },
+      {
+        "category": "uicomponent",
+        "elo": 1077,
+        "rank": 109,
+        "winRate": 52.7
+      },
+      {
+        "category": "website",
+        "elo": 1160,
+        "rank": 110,
+        "winRate": 48.5
+      },
+      {
+        "category": "codecategories",
+        "elo": 1149,
+        "rank": 113,
+        "winRate": 48.4
+      }
+    ],
+    "highlights": [
+      "671B / 37B Active",
+      "MLA + FP8",
+      "Cost Shockwave"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "025",
+    "id": "deepseek/deepseek-r1-0528",
+    "name": "DeepSeek R1",
+    "provider": "deepseek",
+    "providerLabel": "DeepSeek",
+    "releaseDate": "2025-01-20",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "legendary",
+    "tierReason": "Legendary Milestone — Open-weight RL reasoning revolution rivaling o1",
+    "description": "May 28th update to the original DeepSeek R1 Performance on par with OpenAI o1, but open-sourced and with fully open reasoning tokens. It's 671B parameters in size, with 37B active...",
+    "abilityScore": null,
+    "powerRating": 76,
+    "contextLength": 163840,
+    "maxOutputTokens": 147456,
+    "parameters": "671B (37B active MoE)",
+    "parametersBillions": 671,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": true,
+    "isOpenWeight": true,
+    "huggingFaceId": "deepseek-ai/DeepSeek-R1-0528",
+    "pricingPerMillion": {
+      "input": 0.5,
+      "output": 2.18
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 50
+    },
+    "designArenaTop": [
+      {
+        "category": "dataviz",
+        "elo": 1176,
+        "rank": 72,
+        "winRate": 60.9
+      },
+      {
+        "category": "svg",
+        "elo": 1079,
+        "rank": 82,
+        "winRate": 48.7
+      },
+      {
+        "category": "website",
+        "elo": 1190,
+        "rank": 99,
+        "winRate": 52.7
+      },
+      {
+        "category": "3d",
+        "elo": 1075,
+        "rank": 100,
+        "winRate": 53.3
+      },
+      {
+        "category": "codecategories",
+        "elo": 1179,
+        "rank": 101,
+        "winRate": 52.6
+      }
+    ],
+    "highlights": [
+      "Open RL Reasoning",
+      "671B / 37B Active",
+      "MIT License"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "026",
+    "id": "google/gemma-3-27b-it",
+    "name": "Gemma 3 (27B)",
+    "provider": "google",
+    "providerLabel": "Google DeepMind",
+    "releaseDate": "2025-03-12",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "rare",
+    "tierReason": "Rare Open-Weight — Multimodal 128K single-accelerator Gemma leap",
+    "description": "Gemma 3 introduces multimodality, supporting vision-language input and text outputs. It handles context windows up to 128k tokens, understands over 140 languages, and offers improved math, reasoning, and chat capabilities,...",
+    "abilityScore": null,
+    "powerRating": 50,
+    "contextLength": 131072,
+    "maxOutputTokens": 16384,
+    "parameters": "27B",
+    "parametersBillions": 27,
+    "architectureType": "Dense",
+    "inputModalities": [
+      "text",
+      "image"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "google/gemma-3-27b-it",
+    "pricingPerMillion": {
+      "input": 0.08,
+      "output": 0.16
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 50
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "27B Multimodal",
+      "128K Context",
+      "Open Weights"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "027",
+    "id": "google/gemini-2.5-pro",
+    "name": "Gemini 2.5 Pro",
+    "provider": "google",
+    "providerLabel": "Google DeepMind",
+    "releaseDate": "2025-03-25",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "legendary",
+    "tierReason": "Legendary Milestone — Google's 2025 thinking & 1M multimodal flagship",
+    "description": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks. It employs “thinking” capabilities, enabling it to reason through responses with enhanced accuracy...",
+    "abilityScore": null,
+    "powerRating": 76,
+    "contextLength": 1048576,
+    "maxOutputTokens": 65536,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file",
+      "audio",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 1.25,
+      "output": 10
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 5.6
+    },
+    "designArenaTop": [
+      {
+        "category": "dataviz",
+        "elo": 1215,
+        "rank": 57,
+        "winRate": 68.2
+      },
+      {
+        "category": "website",
+        "elo": 1207,
+        "rank": 92,
+        "winRate": 58.4
+      },
+      {
+        "category": "codecategories",
+        "elo": 1193,
+        "rank": 93,
+        "winRate": 57.5
+      },
+      {
+        "category": "uicomponent",
+        "elo": 1123,
+        "rank": 95,
+        "winRate": 57.5
+      },
+      {
+        "category": "gamedev",
+        "elo": 1082,
+        "rank": 102,
+        "winRate": 54.2
+      }
+    ],
+    "highlights": [
+      "Native Thinking",
+      "Full Multimodal",
+      "1M Context"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "028",
+    "id": "meta-llama/llama-4-maverick",
+    "name": "Llama 4 Maverick",
+    "provider": "meta",
+    "providerLabel": "Meta AI",
+    "releaseDate": "2025-04-05",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "epic",
+    "tierReason": "Epic Open-Weight — 128-expert 400B MoE multimodal flagship",
+    "description": "Llama 4 Maverick 17B Instruct (128E) is a high-capacity multimodal language model from Meta, built on a mixture-of-experts (MoE) architecture with 128 experts and 17 billion active parameters per forward...",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 524288,
+    "maxOutputTokens": 32768,
+    "parameters": "400B (17B active MoE)",
+    "parametersBillions": 400,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text",
+      "image"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+    "pricingPerMillion": {
+      "input": 0.35,
+      "output": 1
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 27.8
+    },
+    "designArenaTop": [
+      {
+        "category": "3d",
+        "elo": 865,
+        "rank": 135,
+        "winRate": 40.2
+      },
+      {
+        "category": "dataviz",
+        "elo": 882,
+        "rank": 140,
+        "winRate": 38.4
+      },
+      {
+        "category": "uicomponent",
+        "elo": 883,
+        "rank": 141,
+        "winRate": 40.8
+      },
+      {
+        "category": "codecategories",
+        "elo": 921,
+        "rank": 146,
+        "winRate": 35.8
+      },
+      {
+        "category": "gamedev",
+        "elo": 809,
+        "rank": 148,
+        "winRate": 33.7
+      }
+    ],
+    "highlights": [
+      "400B / 17B Active",
+      "128 Experts",
+      "524K Vision"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "029",
+    "id": "meta-llama/llama-4-scout",
+    "name": "Llama 4 Scout",
+    "provider": "meta",
+    "providerLabel": "Meta AI",
+    "releaseDate": "2025-04-05",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "epic",
+    "tierReason": "Epic Open-Weight — 1.3M+ context MoE running on a single H100",
+    "description": "Llama 4 Scout 17B Instruct (16E) is a mixture-of-experts (MoE) language model developed by Meta, activating 17 billion parameters out of a total of 109B. It supports native multimodal input...",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 1310720,
+    "maxOutputTokens": 16384,
+    "parameters": "109B (17B active MoE)",
+    "parametersBillions": 109,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text",
+      "image"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    "pricingPerMillion": {
+      "input": 0.1,
+      "output": 0.3
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 27.8
+    },
+    "designArenaTop": [
+      {
+        "category": "dataviz",
+        "elo": 896,
+        "rank": 138,
+        "winRate": 39.3
+      },
+      {
+        "category": "uicomponent",
+        "elo": 751,
+        "rank": 144,
+        "winRate": 25.5
+      },
+      {
+        "category": "gamedev",
+        "elo": 744,
+        "rank": 149,
+        "winRate": 27.4
+      },
+      {
+        "category": "codecategories",
+        "elo": 831,
+        "rank": 150,
+        "winRate": 26.6
+      },
+      {
+        "category": "website",
+        "elo": 791,
+        "rank": 154,
+        "winRate": 22.7
+      }
+    ],
+    "highlights": [
+      "1.31M Context",
+      "17B Active MoE",
+      "Native Vision"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "030",
+    "id": "openai/gpt-4.1",
+    "name": "GPT-4.1",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2025-04-14",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "epic",
+    "tierReason": "Epic Workhorse — 1M context upgrade tuned for coding & instruction following",
+    "description": "GPT-4.1 is a flagship large language model optimized for advanced instruction following, real-world software engineering, and long-context reasoning. It supports a 1 million token context window and outperforms GPT-4o and...",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 1047576,
+    "maxOutputTokens": 32768,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "image",
+      "text",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 8
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [
+      {
+        "category": "dataviz",
+        "elo": 1104,
+        "rank": 106,
+        "winRate": 59.5
+      },
+      {
+        "category": "gamedev",
+        "elo": 1051,
+        "rank": 115,
+        "winRate": 59.1
+      },
+      {
+        "category": "uicomponent",
+        "elo": 984,
+        "rank": 127,
+        "winRate": 49.7
+      },
+      {
+        "category": "codecategories",
+        "elo": 1066,
+        "rank": 128,
+        "winRate": 50.9
+      },
+      {
+        "category": "website",
+        "elo": 1079,
+        "rank": 130,
+        "winRate": 52.3
+      }
+    ],
+    "highlights": [
+      "1M Context",
+      "Coding Upgrade",
+      "Long-Context"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "031",
+    "id": "openai/o3",
+    "name": "OpenAI o3",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2025-04-16",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "legendary",
+    "tierReason": "Legendary Reasoning — Agentic tool-use inside chain-of-thought",
+    "description": "o3 is a well-rounded and powerful model across domains. It sets a new standard for math, science, coding, and visual reasoning tasks. It also excels at technical writing and instruction-following....",
+    "abilityScore": null,
+    "powerRating": 76,
+    "contextLength": 200000,
+    "maxOutputTokens": 100000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "image",
+      "text",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 8
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 5.6
+    },
+    "designArenaTop": [
+      {
+        "category": "dataviz",
+        "elo": 1200,
+        "rank": 63,
+        "winRate": 48.1
+      },
+      {
+        "category": "uicomponent",
+        "elo": 1000,
+        "rank": 126,
+        "winRate": 53.3
+      },
+      {
+        "category": "gamedev",
+        "elo": 1005,
+        "rank": 128,
+        "winRate": 56.9
+      },
+      {
+        "category": "codecategories",
+        "elo": 1061,
+        "rank": 131,
+        "winRate": 51.9
+      },
+      {
+        "category": "website",
+        "elo": 1076,
+        "rank": 131,
+        "winRate": 53.8
+      }
+    ],
+    "highlights": [
+      "Agentic Thinking",
+      "ARC-AGI Leap",
+      "200K Context"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "032",
+    "id": "google/gemini-2.5-flash",
+    "name": "Gemini 2.5 Flash",
+    "provider": "google",
+    "providerLabel": "Google DeepMind",
+    "releaseDate": "2025-04-17",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "epic",
+    "tierReason": "Epic Workhorse — Price-performance leader with full 1M multimodal input",
+    "description": "Gemini 2.5 Flash is Google's state-of-the-art workhorse model, specifically designed for advanced reasoning, coding, mathematics, and scientific tasks.",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 1048576,
+    "maxOutputTokens": 65535,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "file",
+      "image",
+      "text",
+      "audio",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 0.3,
+      "output": 2.5
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 5.6
+    },
+    "designArenaTop": [
+      {
+        "category": "svg",
+        "elo": 1060,
+        "rank": 89,
+        "winRate": 43.1
+      },
+      {
+        "category": "dataviz",
+        "elo": 1127,
+        "rank": 97,
+        "winRate": 49.1
+      },
+      {
+        "category": "uicomponent",
+        "elo": 1076,
+        "rank": 110,
+        "winRate": 48.9
+      },
+      {
+        "category": "codecategories",
+        "elo": 1145,
+        "rank": 114,
+        "winRate": 46.9
+      },
+      {
+        "category": "website",
+        "elo": 1155,
+        "rank": 114,
+        "winRate": 47.1
+      }
+    ],
+    "highlights": [
+      "Audio+Video+Image",
+      "1M Context",
+      "High Speed"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "033",
+    "id": "amazon/nova-premier-v1",
+    "name": "Amazon Nova Premier",
+    "provider": "amazon",
+    "providerLabel": "Amazon",
+    "releaseDate": "2025-04-30",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "rare",
+    "tierReason": "Rare Enterprise — AWS 1M-context multimodal teacher model",
+    "description": "Amazon Nova Premier is the most capable of Amazon’s multimodal models for complex reasoning tasks and for use as the best teacher for distilling custom models.",
+    "abilityScore": null,
+    "powerRating": 50,
+    "contextLength": 1000000,
+    "maxOutputTokens": 32000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 2.5,
+      "output": 12.5
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 11.1
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "1M Context",
+      "AWS Flagship",
+      "Vision"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "034",
+    "id": "qwen/qwen3-235b-a22b-2507",
+    "name": "Qwen3 (235B A22B)",
+    "provider": "qwen",
+    "providerLabel": "Alibaba Qwen",
+    "releaseDate": "2025-07-22",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "epic",
+    "tierReason": "Epic Open-Weight — 235B flagship MoE with 22B active parameters",
+    "description": "Qwen3-235B-A22B-Instruct-2507 is a multilingual, instruction-tuned mixture-of-experts language model based on the Qwen3-235B architecture, with 22B active parameters per forward pass.",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 262144,
+    "maxOutputTokens": 117964,
+    "parameters": "235B (22B active MoE)",
+    "parametersBillions": 235,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "pricingPerMillion": {
+      "input": 0.14,
+      "output": 0.8
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 44.4
+    },
+    "designArenaTop": [
+      {
+        "category": "dataviz",
+        "elo": 1063,
+        "rank": 118,
+        "winRate": 49
+      },
+      {
+        "category": "codecategories",
+        "elo": 1079,
+        "rank": 125,
+        "winRate": 42.6
+      },
+      {
+        "category": "3d",
+        "elo": 959,
+        "rank": 126,
+        "winRate": 41.1
+      },
+      {
+        "category": "website",
+        "elo": 1098,
+        "rank": 127,
+        "winRate": 43.6
+      },
+      {
+        "category": "uicomponent",
+        "elo": 949,
+        "rank": 130,
+        "winRate": 38.4
+      }
+    ],
+    "highlights": [
+      "235B / 22B Active",
+      "262K Context",
+      "Apache 2.0"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "035",
+    "id": "qwen/qwen3-coder",
+    "name": "Qwen3 Coder (480B)",
+    "provider": "qwen",
+    "providerLabel": "Alibaba Qwen",
+    "releaseDate": "2025-07-23",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "epic",
+    "tierReason": "Epic Open Coder — 480B MoE purpose-built for repository coding",
+    "description": "Qwen3-Coder-480B-A35B-Instruct is a Mixture-of-Experts (MoE) code generation model developed by the Qwen team. It is optimized for agentic coding tasks such as function calling, tool use, and long-context reasoning over...",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 262144,
+    "maxOutputTokens": 65536,
+    "parameters": "480B (35B active MoE)",
+    "parametersBillions": 480,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+    "pricingPerMillion": {
+      "input": 0.3,
+      "output": 1
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 44.4
+    },
+    "designArenaTop": [
+      {
+        "category": "codecategories",
+        "elo": 1184,
+        "rank": 98,
+        "winRate": 61.2
+      },
+      {
+        "category": "website",
+        "elo": 1199,
+        "rank": 98,
+        "winRate": 61.7
+      },
+      {
+        "category": "uicomponent",
+        "elo": 1096,
+        "rank": 102,
+        "winRate": 61.4
+      },
+      {
+        "category": "gamedev",
+        "elo": 1070,
+        "rank": 104,
+        "winRate": 58.7
+      },
+      {
+        "category": "dataviz",
+        "elo": 1084,
+        "rank": 114,
+        "winRate": 54.9
+      }
+    ],
+    "highlights": [
+      "480B / 35B Active",
+      "Agentic Coding",
+      "Open Weights"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "036",
+    "id": "anthropic/claude-opus-4.1",
+    "name": "Claude Opus 4.1",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2025-08-05",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "epic",
+    "tierReason": "Epic Flagship — Refined Claude 4 Opus for deep coding & research",
+    "description": "Claude Opus 4.1 is an updated version of Anthropic’s flagship model, offering improved performance in coding, reasoning, and agentic tasks. It achieves 74.5% on SWE-bench Verified and shows notable gains...",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 200000,
+    "maxOutputTokens": 32000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "image",
+      "text",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 15,
+      "output": 75
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [
+      {
+        "category": "asciiart",
+        "elo": 1151,
+        "rank": 42,
+        "winRate": 50.8
+      },
+      {
+        "category": "svg",
+        "elo": 1193,
+        "rank": 53,
+        "winRate": 60.8
+      },
+      {
+        "category": "gamedev",
+        "elo": 1142,
+        "rank": 74,
+        "winRate": 58.3
+      },
+      {
+        "category": "codecategories",
+        "elo": 1212,
+        "rank": 81,
+        "winRate": 55.7
+      },
+      {
+        "category": "dataviz",
+        "elo": 1159,
+        "rank": 81,
+        "winRate": 56.4
+      }
+    ],
+    "highlights": [
+      "200K Context",
+      "Deep Coding",
+      "Claude 4 Gen"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "037",
+    "id": "openai/gpt-oss-120b",
+    "name": "GPT-OSS 120B",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2025-08-05",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "rare",
+    "tierReason": "Rare C-Tier — AA Intelligence Index 3.8 (< 20 efficient/specialized)",
+    "description": "gpt-oss-120b is an open-weight, 117B-parameter Mixture-of-Experts (MoE) language model from OpenAI designed for high-reasoning, agentic, and general-purpose production use cases.",
+    "abilityScore": 3.8,
+    "powerRating": 39,
+    "contextLength": 131072,
+    "maxOutputTokens": 117964,
+    "parameters": "117B (5.1B active MoE)",
+    "parametersBillions": 117,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": true,
+    "isOpenWeight": true,
+    "huggingFaceId": "openai/gpt-oss-120b",
+    "pricingPerMillion": {
+      "input": 0.05,
+      "output": 0.25
+    },
+    "aaBenchmarks": {
+      "intelligence": 3.8,
+      "coding": null,
+      "agentic": null,
+      "engineering": 11.2,
+      "finance": 7.8,
+      "strategy": 5.5,
+      "legal": 8.1,
+      "healthcare": 5.8,
+      "economics": 9,
+      "cyber": null,
+      "openness": 38.9
+    },
+    "designArenaTop": [
+      {
+        "category": "dataviz",
+        "elo": 981,
+        "rank": 129,
+        "winRate": 43.6
+      },
+      {
+        "category": "gamedev",
+        "elo": 963,
+        "rank": 132,
+        "winRate": 40.5
+      },
+      {
+        "category": "3d",
+        "elo": 866,
+        "rank": 134,
+        "winRate": 29.4
+      },
+      {
+        "category": "uicomponent",
+        "elo": 910,
+        "rank": 137,
+        "winRate": 35.7
+      },
+      {
+        "category": "codecategories",
+        "elo": 1004,
+        "rank": 141,
+        "winRate": 33.4
+      }
+    ],
+    "highlights": [
+      "OpenAI Open-Weight",
+      "5.1B Active MoE",
+      "Apache 2.0"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "038",
+    "id": "openai/gpt-5",
+    "name": "GPT-5",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2025-08-07",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "legendary",
+    "tierReason": "Legendary Flagship — Unified GPT & o-series adaptive reasoning",
+    "description": "GPT-5 is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience. It is optimized for complex tasks that require step-by-step reasoning, instruction following, and accuracy...",
+    "abilityScore": null,
+    "powerRating": 76,
+    "contextLength": 400000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 1.25,
+      "output": 10
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 5.6
+    },
+    "designArenaTop": [
+      {
+        "category": "svg",
+        "elo": 1229,
+        "rank": 42,
+        "winRate": 64.1
+      },
+      {
+        "category": "asciiart",
+        "elo": 1135,
+        "rank": 49,
+        "winRate": 49.3
+      },
+      {
+        "category": "dataviz",
+        "elo": 1215,
+        "rank": 58,
+        "winRate": 60.5
+      },
+      {
+        "category": "gamedev",
+        "elo": 1156,
+        "rank": 70,
+        "winRate": 59.3
+      },
+      {
+        "category": "uicomponent",
+        "elo": 1163,
+        "rank": 76,
+        "winRate": 57.4
+      }
+    ],
+    "highlights": [
+      "Unified Reasoning",
+      "400K Context",
+      "GPT-5 Era"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "039",
+    "id": "anthropic/claude-sonnet-4.5",
+    "name": "Claude Sonnet 4.5",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2025-09-29",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "epic",
+    "tierReason": "Epic Agentic Workhorse — 1M context coding standard of late 2025",
+    "description": "Claude Sonnet 4.5 is Anthropic’s most advanced Sonnet model to date, optimized for real-world agents and coding workflows. It delivers state-of-the-art performance on coding benchmarks such as SWE-bench Verified, with...",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 1000000,
+    "maxOutputTokens": 64000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 3,
+      "output": 15
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 11.1
+    },
+    "designArenaTop": [
+      {
+        "category": "asciiart",
+        "elo": 1191,
+        "rank": 30,
+        "winRate": 55.9
+      },
+      {
+        "category": "fullstack",
+        "elo": 1096,
+        "rank": 39,
+        "winRate": 43.7
+      },
+      {
+        "category": "mobileapps",
+        "elo": 1130,
+        "rank": 40,
+        "winRate": 53
+      },
+      {
+        "category": "webapps",
+        "elo": 1028,
+        "rank": 45,
+        "winRate": 43.2
+      },
+      {
+        "category": "svg",
+        "elo": 1156,
+        "rank": 66,
+        "winRate": 52.2
+      }
+    ],
+    "highlights": [
+      "1M Context",
+      "Coding Leader",
+      "Vision+PDF"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "040",
+    "id": "anthropic/claude-haiku-4.5",
+    "name": "Claude Haiku 4.5",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2025-10-15",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "rare",
+    "tierReason": "Rare C-Tier — AA Intelligence Index 7.4 (< 20 efficient/specialized)",
+    "description": "Claude Haiku 4.5 is Anthropic’s fastest and most efficient model, delivering near-frontier intelligence at a fraction of the cost and latency of larger Claude models. Matching Claude Sonnet 4’s performance...",
+    "abilityScore": 7.4,
+    "powerRating": 42,
+    "contextLength": 200000,
+    "maxOutputTokens": 64000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 1,
+      "output": 5
+    },
+    "aaBenchmarks": {
+      "intelligence": 7.4,
+      "coding": null,
+      "agentic": null,
+      "engineering": 17,
+      "finance": 19.4,
+      "strategy": 11.2,
+      "legal": 18,
+      "healthcare": 12.1,
+      "economics": 19.1,
+      "cyber": null,
+      "openness": 11.1
+    },
+    "designArenaTop": [
+      {
+        "category": "asciiart",
+        "elo": 1115,
+        "rank": 57,
+        "winRate": 47.5
+      },
+      {
+        "category": "svg",
+        "elo": 1066,
+        "rank": 87,
+        "winRate": 39
+      },
+      {
+        "category": "dataviz",
+        "elo": 1118,
+        "rank": 102,
+        "winRate": 45.6
+      },
+      {
+        "category": "gamedev",
+        "elo": 1068,
+        "rank": 105,
+        "winRate": 44.7
+      },
+      {
+        "category": "uicomponent",
+        "elo": 1084,
+        "rank": 106,
+        "winRate": 42.7
+      }
+    ],
+    "highlights": [
+      "Ultra-Fast Claude",
+      "AA 7.4",
+      "200K Vision"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "041",
+    "id": "mistralai/mistral-large-2512",
+    "name": "Mistral Large 3 (2512)",
+    "provider": "mistral",
+    "providerLabel": "Mistral AI",
+    "releaseDate": "2025-12-02",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "epic",
+    "tierReason": "Epic Open-Weight — 675B Apache 2.0 sparse MoE from Europe",
+    "description": "Mistral Large 3 2512 is Mistral’s most capable model to date, featuring a sparse mixture-of-experts architecture with 41B active parameters (675B total), and released under the Apache 2.0 license.",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 262144,
+    "maxOutputTokens": 209715,
+    "parameters": "675B (41B active MoE)",
+    "parametersBillions": 675,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "mistralai/Mistral-Large-3-675B-Instruct-2512",
+    "pricingPerMillion": {
+      "input": 0.5,
+      "output": 1.5
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 38.9
+    },
+    "designArenaTop": [
+      {
+        "category": "asciiart",
+        "elo": 1053,
+        "rank": 73,
+        "winRate": 40.1
+      },
+      {
+        "category": "dataviz",
+        "elo": 1130,
+        "rank": 94,
+        "winRate": 45.7
+      },
+      {
+        "category": "svg",
+        "elo": 1033,
+        "rank": 95,
+        "winRate": 38
+      },
+      {
+        "category": "website",
+        "elo": 1203,
+        "rank": 96,
+        "winRate": 49.5
+      },
+      {
+        "category": "codecategories",
+        "elo": 1183,
+        "rank": 99,
+        "winRate": 47.6
+      }
+    ],
+    "highlights": [
+      "675B / 41B Active",
+      "Apache 2.0",
+      "262K Vision"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "042",
+    "id": "mistralai/devstral-2512",
+    "name": "Devstral 2",
+    "provider": "mistral",
+    "providerLabel": "Mistral AI",
+    "releaseDate": "2025-12-09",
+    "year": 2025,
+    "era": "reasoning",
+    "tier": "rare",
+    "tierReason": "Rare Specialist — 123B open-source agentic software engineer",
+    "description": "Devstral 2 is a state-of-the-art open-source model by Mistral AI specializing in agentic coding. It is a 123B-parameter dense transformer model supporting a 256K context window. Devstral 2 supports exploring...",
+    "abilityScore": null,
+    "powerRating": 50,
+    "contextLength": 262144,
+    "maxOutputTokens": 209715,
+    "parameters": "123B",
+    "parametersBillions": 123,
+    "architectureType": "Dense",
+    "inputModalities": [
+      "text",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "mistralai/Devstral-2-123B-Instruct-2512",
+    "pricingPerMillion": {
+      "input": 0.4,
+      "output": 2
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 27.8
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "123B Dense Coder",
+      "256K Context",
+      "Open Source"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "043",
+    "id": "moonshotai/kimi-k2.5",
+    "name": "Kimi K2.5",
+    "provider": "moonshot",
+    "providerLabel": "Moonshot AI",
+    "releaseDate": "2026-01-27",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic Open-Weight — Native multimodal agent-swarm pioneer",
+    "description": "Kimi K2.5 is Moonshot AI's native multimodal model, delivering state-of-the-art visual coding capability and a self-directed agent swarm paradigm. Built on Kimi K2 with continued pretraining over approximately 15T mixed...",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 262144,
+    "maxOutputTokens": 131072,
+    "parameters": "1T MoE",
+    "parametersBillions": 1000,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text",
+      "image"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": true,
+    "huggingFaceId": "moonshotai/Kimi-K2.5",
+    "pricingPerMillion": {
+      "input": 0.6,
+      "output": 3
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 33.3
+    },
+    "designArenaTop": [
+      {
+        "category": "godotgamedev",
+        "elo": 1219,
+        "rank": 8,
+        "winRate": 59.8
+      },
+      {
+        "category": "androidnative",
+        "elo": 1108,
+        "rank": 34,
+        "winRate": 57.8
+      },
+      {
+        "category": "fullstack",
+        "elo": 1160,
+        "rank": 34,
+        "winRate": 54.4
+      },
+      {
+        "category": "mobileapps",
+        "elo": 1139,
+        "rank": 37,
+        "winRate": 54.7
+      },
+      {
+        "category": "webapps",
+        "elo": 1104,
+        "rank": 37,
+        "winRate": 51.6
+      }
+    ],
+    "highlights": [
+      "Agent Swarm",
+      "Visual Coding",
+      "Open Weights"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "044",
+    "id": "anthropic/claude-opus-4.6",
+    "name": "Claude Opus 4.6",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2026-02-05",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary Flagship — 1M context Claude 4 apex release",
+    "description": "Opus 4.6 is Anthropic’s strongest model for coding and long-running professional tasks. It is built for agents that operate across entire workflows rather than single prompts, making it especially effective...",
+    "abilityScore": null,
+    "powerRating": 76,
+    "contextLength": 1000000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 5,
+      "output": 25
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "agenticgamedev",
+        "elo": 1144,
+        "rank": 11,
+        "winRate": 45.5
+      },
+      {
+        "category": "androidnative",
+        "elo": 1185,
+        "rank": 18,
+        "winRate": 61.3
+      },
+      {
+        "category": "fullstack",
+        "elo": 1265,
+        "rank": 19,
+        "winRate": 58.8
+      },
+      {
+        "category": "asciiart",
+        "elo": 1240,
+        "rank": 19,
+        "winRate": 61.9
+      },
+      {
+        "category": "codetovideo",
+        "elo": 1115,
+        "rank": 22,
+        "winRate": 44
+      }
+    ],
+    "highlights": [
+      "1M Context",
+      "Top Design Arena",
+      "Opus 4 Apex"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "045",
+    "id": "openai/gpt-5.3-codex",
+    "name": "GPT-5.3 Codex",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2026-02-05",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic Specialist — Dedicated autonomous software engineering model",
+    "description": "GPT-5.3-Codex is OpenAI’s most advanced agentic coding model, combining the frontier software engineering performance of GPT-5.2-Codex with the broader reasoning and professional knowledge capabilities of GPT-5.2.",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 400000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 1.75,
+      "output": 14
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [
+      {
+        "category": "godotgamedev",
+        "elo": 1124,
+        "rank": 26,
+        "winRate": 45.1
+      },
+      {
+        "category": "androidnative",
+        "elo": 1084,
+        "rank": 37,
+        "winRate": 35.2
+      },
+      {
+        "category": "fullstack",
+        "elo": 1029,
+        "rank": 48,
+        "winRate": 36.5
+      },
+      {
+        "category": "webapps",
+        "elo": 1001,
+        "rank": 48,
+        "winRate": 36.9
+      },
+      {
+        "category": "mobileapps",
+        "elo": 1046,
+        "rank": 53,
+        "winRate": 41.4
+      }
+    ],
+    "highlights": [
+      "Agentic Coding",
+      "400K Context",
+      "Terminal Mastery"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "046",
+    "id": "qwen/qwen3.5-397b-a17b",
+    "name": "Qwen3.5 (397B A17B)",
+    "provider": "qwen",
+    "providerLabel": "Alibaba Qwen",
+    "releaseDate": "2026-02-15",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic Hybrid — Linear attention + sparse MoE multimodal open model",
+    "description": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, achieving higher inference efficiency. It delivers...",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 262144,
+    "maxOutputTokens": 235929,
+    "parameters": "397B (17B active MoE)",
+    "parametersBillions": 397,
+    "architectureType": "Hybrid",
+    "inputModalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "Qwen/Qwen3.5-397B-A17B",
+    "pricingPerMillion": {
+      "input": 0.5,
+      "output": 3.6
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 38.9
+    },
+    "designArenaTop": [
+      {
+        "category": "svg",
+        "elo": 1180,
+        "rank": 59,
+        "winRate": 56.1
+      },
+      {
+        "category": "codecategories",
+        "elo": 1221,
+        "rank": 76,
+        "winRate": 52.7
+      },
+      {
+        "category": "dataviz",
+        "elo": 1168,
+        "rank": 76,
+        "winRate": 53.2
+      },
+      {
+        "category": "website",
+        "elo": 1231,
+        "rank": 77,
+        "winRate": 52.6
+      },
+      {
+        "category": "3d",
+        "elo": 1125,
+        "rank": 80,
+        "winRate": 56.7
+      }
+    ],
+    "highlights": [
+      "Linear + MoE Hybrid",
+      "17B Active",
+      "Video+Vision"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "047",
+    "id": "google/gemini-3.1-pro-preview",
+    "name": "Gemini 3.1 Pro",
+    "provider": "google",
+    "providerLabel": "Google DeepMind",
+    "releaseDate": "2026-02-19",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary Flagship — Top Design Arena performer of early 2026",
+    "description": "Gemini 3.1 Pro Preview is Google’s frontier reasoning model, delivering enhanced software engineering performance, improved agentic reliability, and more efficient token usage across complex workflows.",
+    "abilityScore": null,
+    "powerRating": 76,
+    "contextLength": 1048576,
+    "maxOutputTokens": 65536,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "audio",
+      "file",
+      "image",
+      "text",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 12
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": 5.6
+    },
+    "designArenaTop": [
+      {
+        "category": "agentichtmlslides",
+        "elo": 1226,
+        "rank": 4,
+        "winRate": 55.8
+      },
+      {
+        "category": "agenticslides(html)",
+        "elo": 1219,
+        "rank": 4,
+        "winRate": 54.4
+      },
+      {
+        "category": "agenticslides",
+        "elo": 1112,
+        "rank": 7,
+        "winRate": 33.8
+      },
+      {
+        "category": "agenticslides(python-pptx)",
+        "elo": 1107,
+        "rank": 7,
+        "winRate": 33.9
+      },
+      {
+        "category": "pptxslides",
+        "elo": 1110,
+        "rank": 7,
+        "winRate": 34.1
+      }
+    ],
+    "highlights": [
+      "25 Arena Wins",
+      "1M Omni-Input",
+      "Agentic Coding"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "048",
+    "id": "x-ai/grok-4.20",
+    "name": "Grok 4.20",
+    "provider": "x-ai",
+    "providerLabel": "xAI",
+    "releaseDate": "2026-03-10",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic Long-Context — 2M-token window flagship from xAI",
+    "description": "Grok 4.20 is a reasoning model from SpaceXSI with industry-leading speed and agentic tool calling capabilities. It combines the lowest hallucination rate on the market with strict prompt adherance, delivering...",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 2000000,
+    "maxOutputTokens": 1800000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 1.25,
+      "output": 2.5
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": null,
+      "strategy": null,
+      "legal": null,
+      "healthcare": null,
+      "economics": null,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "htmlslides",
+        "elo": 1180,
+        "rank": 4,
+        "winRate": 45.7
+      },
+      {
+        "category": "godotgamedev",
+        "elo": 1089,
+        "rank": 29,
+        "winRate": 38.5
+      },
+      {
+        "category": "webapps",
+        "elo": 1113,
+        "rank": 36,
+        "winRate": 49.7
+      },
+      {
+        "category": "asciiart",
+        "elo": 1162,
+        "rank": 36,
+        "winRate": 48.3
+      },
+      {
+        "category": "fullstack",
+        "elo": 1100,
+        "rank": 38,
+        "winRate": 41.1
+      }
+    ],
+    "highlights": [
+      "2M Context Window",
+      "xAI Flagship",
+      "Vision+PDF"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "049",
+    "id": "google/gemma-4-31b-it",
+    "name": "Gemma 4 (31B)",
+    "provider": "google",
+    "providerLabel": "Google DeepMind",
+    "releaseDate": "2026-04-02",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "rare",
+    "tierReason": "Rare C-Tier — AA Intelligence Index 4.4 (< 20 efficient/specialized)",
+    "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output. Features a 256K token context window, configurable thinking/reasoning mode, native function...",
+    "abilityScore": 4.4,
+    "powerRating": 39,
+    "contextLength": 262144,
+    "maxOutputTokens": 16384,
+    "parameters": "30.7B",
+    "parametersBillions": 30.7,
+    "architectureType": "Dense",
+    "inputModalities": [
+      "image",
+      "text",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "google/gemma-4-31B-it",
+    "pricingPerMillion": {
+      "input": 0.2,
+      "output": 0.4
+    },
+    "aaBenchmarks": {
+      "intelligence": 4.4,
+      "coding": null,
+      "agentic": null,
+      "engineering": 11.9,
+      "finance": 8.2,
+      "strategy": 6.9,
+      "legal": 7.3,
+      "healthcare": null,
+      "economics": 9.5,
+      "cyber": null,
+      "openness": 38.9
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "31B Multimodal",
+      "262K Context",
+      "Open Weights"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "050",
+    "id": "openai/gpt-5.5",
+    "name": "GPT-5.5",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2026-05-14",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary Flagship — 1M context mid-2026 flagship generation",
+    "description": "GPT-5.5 is OpenAI’s frontier model designed for complex professional workloads, building on GPT-5.4 with stronger reasoning, higher reliability, and improved token efficiency on hard tasks. It features a 1M+ token...",
+    "abilityScore": null,
+    "powerRating": 76,
+    "contextLength": 1050000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "file",
+      "image",
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": "",
+    "pricingPerMillion": {
+      "input": 5,
+      "output": 30
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [
+      {
+        "category": "agenticslides",
+        "elo": 1150,
+        "rank": 6,
+        "winRate": 43.5
+      },
+      {
+        "category": "agenticslides(python-pptx)",
+        "elo": 1155,
+        "rank": 6,
+        "winRate": 45.2
+      },
+      {
+        "category": "pptxslides",
+        "elo": 1157,
+        "rank": 6,
+        "winRate": 45.3
+      },
+      {
+        "category": "agentichtmlslides",
+        "elo": 1084,
+        "rank": 8,
+        "winRate": 34.2
+      },
+      {
+        "category": "agenticslides(html)",
+        "elo": 1077,
+        "rank": 8,
+        "winRate": 33.2
+      }
+    ],
+    "highlights": [
+      "1.05M Context",
+      "Design Arena Star",
+      "Reasoning"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "051",
+    "id": "nvidia/nemotron-3-ultra-550b-a55b",
+    "name": "Nemotron 3 Ultra (550B)",
+    "provider": "nvidia",
+    "providerLabel": "NVIDIA",
+    "releaseDate": "2026-05-18",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "rare",
+    "tierReason": "Rare C-Tier — AA Intelligence Index 11.8 (< 20 efficient/specialized)",
+    "description": "NVIDIA Nemotron 3 Ultra is an open frontier-reasoning and orchestration model from NVIDIA, with 55B active parameters out of 550B total (MoE). Built on a hybrid Transformer-Mamba mixture-of-experts architecture, it...",
+    "abilityScore": 11.8,
+    "powerRating": 46,
+    "contextLength": 262144,
+    "maxOutputTokens": 235929,
+    "parameters": "550B (55B active MoE)",
+    "parametersBillions": 550,
+    "architectureType": "Hybrid",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": true,
+    "isOpenWeight": true,
+    "huggingFaceId": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16",
+    "pricingPerMillion": {
+      "input": 0.5,
+      "output": 2.15
+    },
+    "aaBenchmarks": {
+      "intelligence": 11.8,
+      "coding": null,
+      "agentic": null,
+      "engineering": 22.8,
+      "finance": 24.2,
+      "strategy": 15.3,
+      "legal": 22.6,
+      "healthcare": 18,
+      "economics": 24.1,
+      "cyber": 13.1,
+      "openness": 83.3
+    },
+    "designArenaTop": [
+      {
+        "category": "pdf",
+        "elo": 1101,
+        "rank": 44,
+        "winRate": 35.2
+      },
+      {
+        "category": "asciiart",
+        "elo": 1102,
+        "rank": 64,
+        "winRate": 39
+      },
+      {
+        "category": "svg",
+        "elo": 1111,
+        "rank": 78,
+        "winRate": 31.8
+      },
+      {
+        "category": "3d",
+        "elo": 1093,
+        "rank": 92,
+        "winRate": 37.8
+      },
+      {
+        "category": "dataviz",
+        "elo": 1136,
+        "rank": 92,
+        "winRate": 37.4
+      }
+    ],
+    "highlights": [
+      "Transformer-Mamba",
+      "550B / 55B Active",
+      "Open Weights"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "052",
+    "id": "cohere/command-a-plus",
+    "name": "Command A+",
+    "provider": "cohere",
+    "providerLabel": "Cohere",
+    "releaseDate": "2026-06-10",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "rare",
+    "tierReason": "Rare C-Tier — AA Intelligence Index 6.2 (< 20 efficient/specialized)",
+    "description": "Command A+ is Cohere's flagship model for enterprise agentic workflows. It accepts text and image inputs with a 192K context window, supports native tool calling with strict tool schemas, structured...",
+    "abilityScore": 6.2,
+    "powerRating": 41,
+    "contextLength": 192000,
+    "maxOutputTokens": 64000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "CohereLabs/command-a-plus-05-2026-bf16",
+    "pricingPerMillion": {
+      "input": 0.3,
+      "output": 1.5
+    },
+    "aaBenchmarks": {
+      "intelligence": 6.2,
+      "coding": null,
+      "agentic": null,
+      "engineering": 16.4,
+      "finance": 17,
+      "strategy": 7.4,
+      "legal": 15.9,
+      "healthcare": 10.7,
+      "economics": 16.7,
+      "cyber": null,
+      "openness": 38.9
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "Enterprise RAG",
+      "192K Vision",
+      "AA 6.2"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "053",
+    "id": "anthropic/claude-opus-5",
+    "name": "Claude Opus 5",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2026-06-15",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — AA Intelligence Index 44.2 (35–53.9 flagship class)",
+    "description": "Claude Opus 5 is Anthropic’s flagship model for demanding reasoning, coding, and long-horizon agentic work. It is particularly strong at end-to-end software tasks, code review and bug finding, visual analysis...",
+    "abilityScore": 44.2,
+    "powerRating": 80,
+    "contextLength": 1000000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 5,
+      "output": 25
+    },
+    "aaBenchmarks": {
+      "intelligence": 44.2,
+      "coding": null,
+      "agentic": null,
+      "engineering": 51.3,
+      "finance": 49.7,
+      "strategy": 53.7,
+      "legal": 50.9,
+      "healthcare": 47.1,
+      "economics": 50.4,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "mobileapps",
+        "elo": 1348,
+        "rank": 1,
+        "winRate": 67.1
+      },
+      {
+        "category": "agenticgamedev",
+        "elo": 1203,
+        "rank": 3,
+        "winRate": 53.3
+      },
+      {
+        "category": "godotgamedev",
+        "elo": 1250,
+        "rank": 3,
+        "winRate": 54.6
+      },
+      {
+        "category": "blender3d",
+        "elo": 1201,
+        "rank": 5,
+        "winRate": 63.1
+      },
+      {
+        "category": "asciiart",
+        "elo": 1339,
+        "rank": 5,
+        "winRate": 67.2
+      }
+    ],
+    "highlights": [
+      "Claude 5 Debut",
+      "AA 44.2",
+      "1M Context"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "054",
+    "id": "openai/gpt-6-astra",
+    "name": "GPT-6 Astra",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2026-07-15",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "mythic",
+    "tierReason": "Mythic S-Tier — AA Intelligence Index 56.9 (>= 54 frontier apex)",
+    "description": "GPT-6 Astra is OpenAI's flagship model for demanding end-to-end work. It is suited for advanced analysis, software engineering, deep research, scientific work, and document creation, with particular strengths in long-horizon...",
+    "abilityScore": 56.9,
+    "powerRating": 92,
+    "contextLength": 1050000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "file",
+      "image",
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 10,
+      "output": 50
+    },
+    "aaBenchmarks": {
+      "intelligence": 56.9,
+      "coding": null,
+      "agentic": null,
+      "engineering": 61.8,
+      "finance": 57.4,
+      "strategy": 58,
+      "legal": 55.7,
+      "healthcare": 53.7,
+      "economics": 57.2,
+      "cyber": 33.4,
+      "openness": null
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "GPT-6 Flagship",
+      "AA 56.9",
+      "1.05M Context"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "055",
+    "id": "openai/gpt-6-sol",
+    "name": "GPT-6 Sol",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2026-07-15",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — AA Intelligence Index 44.1 (35–53.9 flagship class)",
+    "description": "GPT-6 Sol is the cost-efficient high-end model in OpenAI's GPT-6 series, positioned below the flagship GPT-6 Astra and above the fast GPT-6 Luna tier. It is suited for demanding professional...",
+    "abilityScore": 44.1,
+    "powerRating": 80,
+    "contextLength": 1050000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "file",
+      "image",
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 10
+    },
+    "aaBenchmarks": {
+      "intelligence": 44.1,
+      "coding": null,
+      "agentic": null,
+      "engineering": 48.9,
+      "finance": 47.5,
+      "strategy": 52.1,
+      "legal": 46.3,
+      "healthcare": 45.1,
+      "economics": 47.7,
+      "cyber": 36.8,
+      "openness": null
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "GPT-6 Gen",
+      "1.05M Context",
+      "AA 44.1"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "056",
+    "id": "moonshotai/kimi-k3",
+    "name": "Kimi K3",
+    "provider": "moonshot",
+    "providerLabel": "Moonshot AI",
+    "releaseDate": "2026-07-20",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic Open Leviathan — 2.8-trillion parameter open multimodal model",
+    "description": "Kimi K3 is a 2.8T parameter open-weight multimodal reasoning model from Moonshot AI. It is suited for complex coding, knowledge work, and long-horizon agentic workflows, and is particularly strong at...",
+    "abilityScore": 17.4,
+    "powerRating": 55,
+    "contextLength": 1048576,
+    "maxOutputTokens": 943718,
+    "parameters": "2.8T MoE",
+    "parametersBillions": 2800,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": true,
+    "huggingFaceId": "moonshotai/Kimi-K3",
+    "pricingPerMillion": {
+      "input": 0.192,
+      "output": 16
+    },
+    "aaBenchmarks": {
+      "intelligence": 17.4,
+      "coding": null,
+      "agentic": null,
+      "engineering": 22.8,
+      "finance": 28.3,
+      "strategy": 37,
+      "legal": 27.7,
+      "healthcare": 29.2,
+      "economics": 27.7,
+      "cyber": 41.3,
+      "openness": 38.9
+    },
+    "designArenaTop": [
+      {
+        "category": "asciiart",
+        "elo": 1370,
+        "rank": 3,
+        "winRate": 69.7
+      },
+      {
+        "category": "agenticgamedev",
+        "elo": 1202,
+        "rank": 4,
+        "winRate": 54
+      },
+      {
+        "category": "website",
+        "elo": 1389,
+        "rank": 4,
+        "winRate": 59.8
+      },
+      {
+        "category": "htmlslides",
+        "elo": 1159,
+        "rank": 5,
+        "winRate": 55.6
+      },
+      {
+        "category": "dataviz",
+        "elo": 1346,
+        "rank": 5,
+        "winRate": 63.6
+      }
+    ],
+    "highlights": [
+      "2.8T Open Weights",
+      "20 Arena Wins",
+      "1.05M Video"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "057",
+    "id": "qwen/qwen3.8-2.4t-a95b",
+    "name": "Qwen3.8 (2.4T A95B)",
+    "provider": "qwen",
+    "providerLabel": "Alibaba Qwen",
+    "releaseDate": "2026-08-12",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic Leviathan — Massive 2.4-trillion parameter open-weight MoE",
+    "description": "Qwen3.8 2.4T A95B is an open-weight sparse mixture-of-experts model from Qwen and the open-weight variant of Qwen3.8 Max, with 95 billion active parameters out of 2.4 trillion total. It is...",
+    "abilityScore": null,
+    "powerRating": 64,
+    "contextLength": 1000000,
+    "maxOutputTokens": 900000,
+    "parameters": "2.4T (95B active MoE)",
+    "parametersBillions": 2400,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": true,
+    "isOpenWeight": true,
+    "huggingFaceId": "Qwen/Qwen3.8-2.4T-A95B",
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 6
+    },
+    "aaBenchmarks": {
+      "intelligence": null,
+      "coding": null,
+      "agentic": null,
+      "engineering": null,
+      "finance": 41.3,
+      "strategy": 44.4,
+      "legal": 37,
+      "healthcare": 39,
+      "economics": 37.3,
+      "cyber": 12.6,
+      "openness": 27.8
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "2.4T Open Weights",
+      "95B Active",
+      "900K Output"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "058",
+    "id": "deepseek/deepseek-v4-pro-0813",
+    "name": "DeepSeek V4 Pro",
+    "provider": "deepseek",
+    "providerLabel": "DeepSeek",
+    "releaseDate": "2026-08-13",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic B-Tier — AA Intelligence Index 23.1 (20–34.9 powerhouse)",
+    "description": "DeepSeek V4 Pro 0813 is a large-scale mixture-of-experts model from DeepSeek. This is the GA release of DeepSeek V4 Pro.",
+    "abilityScore": 23.1,
+    "powerRating": 58,
+    "contextLength": 1048576,
+    "maxOutputTokens": 393216,
+    "parameters": "1.6T (49B active MoE)",
+    "parametersBillions": 1600,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "deepseek-ai/DeepSeek-V4-Pro-0813",
+    "pricingPerMillion": {
+      "input": 0.1,
+      "output": 5
+    },
+    "aaBenchmarks": {
+      "intelligence": 23.1,
+      "coding": null,
+      "agentic": null,
+      "engineering": 29.8,
+      "finance": 30.4,
+      "strategy": 41.1,
+      "legal": 27.5,
+      "healthcare": null,
+      "economics": 29.3,
+      "cyber": null,
+      "openness": 44.4
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "1.6T Total MoE",
+      "49B Active",
+      "1.05M Context"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "059",
+    "id": "x-ai/grok-4.6",
+    "name": "Grok 4.6",
+    "provider": "x-ai",
+    "providerLabel": "xAI",
+    "releaseDate": "2026-08-15",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic B-Tier — AA Intelligence Index 31 (20–34.9 powerhouse)",
+    "description": "Grok 4.6 is a model from SpaceXSI with frontier performance on coding, knowledge work, and STEM. It is succeeded by Grok 4.7.",
+    "abilityScore": 31,
+    "powerRating": 66,
+    "contextLength": 500000,
+    "maxOutputTokens": 450000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 6
+    },
+    "aaBenchmarks": {
+      "intelligence": 31,
+      "coding": null,
+      "agentic": null,
+      "engineering": 37.4,
+      "finance": 47.6,
+      "strategy": 52.8,
+      "legal": 43.5,
+      "healthcare": 44.1,
+      "economics": 42,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "androidnative",
+        "elo": 1280,
+        "rank": 3,
+        "winRate": 60.7
+      },
+      {
+        "category": "godotgamedev",
+        "elo": 1248,
+        "rank": 4,
+        "winRate": 53.3
+      },
+      {
+        "category": "htmlslides",
+        "elo": 1151,
+        "rank": 6,
+        "winRate": 60.4
+      },
+      {
+        "category": "spreadsheet",
+        "elo": 1282,
+        "rank": 7,
+        "winRate": 49
+      },
+      {
+        "category": "agenticgamedev",
+        "elo": 1156,
+        "rank": 10,
+        "winRate": 47.2
+      }
+    ],
+    "highlights": [
+      "AA 31.0",
+      "20 Arena Wins",
+      "500K Context"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "060",
+    "id": "google/gemini-3.8-flash",
+    "name": "Gemini 3.8 Flash",
+    "provider": "google",
+    "providerLabel": "Google DeepMind",
+    "releaseDate": "2026-08-18",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic B-Tier — AA Intelligence Index 30.7 (20–34.9 powerhouse)",
+    "description": "Gemini 3.8 Flash is Google's most intelligent Flash model with significant gains from 3.7 Flash across software engineering, agentic tasks, and multi-step reasoning.",
+    "abilityScore": 30.7,
+    "powerRating": 67,
+    "contextLength": 1048576,
+    "maxOutputTokens": 65536,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "video",
+      "file",
+      "audio"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 0.825,
+      "output": 4.125
+    },
+    "aaBenchmarks": {
+      "intelligence": 30.7,
+      "coding": null,
+      "agentic": null,
+      "engineering": 38.7,
+      "finance": 42.4,
+      "strategy": 47.2,
+      "legal": 41.7,
+      "healthcare": 38.3,
+      "economics": 40.1,
+      "cyber": 25.1,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "godotgamedev",
+        "elo": 1239,
+        "rank": 5,
+        "winRate": 52.2
+      },
+      {
+        "category": "blender3d",
+        "elo": 1151,
+        "rank": 7,
+        "winRate": 47.6
+      },
+      {
+        "category": "asciiart",
+        "elo": 1265,
+        "rank": 12,
+        "winRate": 52.3
+      },
+      {
+        "category": "svg",
+        "elo": 1339,
+        "rank": 13,
+        "winRate": 54.7
+      },
+      {
+        "category": "codetovideo",
+        "elo": 1189,
+        "rank": 14,
+        "winRate": 54.3
+      }
+    ],
+    "highlights": [
+      "AA 30.7 Flash",
+      "1.05M Omni",
+      "943K Output"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "061",
+    "id": "anthropic/claude-fable-5.1",
+    "name": "Claude Fable 5.1",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2026-08-20",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — AA Intelligence Index 50 (35–53.9 flagship class)",
+    "description": "Claude Fable 5.1 improves on Claude Fable 5 across the board, with the biggest gains in agentic coding, long-running agentic workflows, and knowledge work: long code refactors, front-end and visual...",
+    "abilityScore": 50,
+    "powerRating": 86,
+    "contextLength": 1000000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 10,
+      "output": 50
+    },
+    "aaBenchmarks": {
+      "intelligence": 50,
+      "coding": null,
+      "agentic": null,
+      "engineering": 57.3,
+      "finance": 53.8,
+      "strategy": 58,
+      "legal": 54.5,
+      "healthcare": 51.2,
+      "economics": 57.3,
+      "cyber": 25,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "godotgamedev",
+        "elo": 1296,
+        "rank": 1,
+        "winRate": 60.7
+      },
+      {
+        "category": "htmlslides",
+        "elo": 1394,
+        "rank": 1,
+        "winRate": 56.4
+      },
+      {
+        "category": "python-pptxslides",
+        "elo": 1318,
+        "rank": 1,
+        "winRate": 62.1
+      },
+      {
+        "category": "webapps",
+        "elo": 1309,
+        "rank": 2,
+        "winRate": 58.3
+      },
+      {
+        "category": "spreadsheet",
+        "elo": 1348,
+        "rank": 3,
+        "winRate": 58.8
+      }
+    ],
+    "highlights": [
+      "Fable Series",
+      "AA 50.0",
+      "Deep Engineering"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "062",
+    "id": "google/gemini-nano-banana-2.1",
+    "name": "Nano Banana 2.1",
+    "provider": "google",
+    "providerLabel": "Google DeepMind",
+    "releaseDate": "2026-09-01",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "rare",
+    "tierReason": "Rare Specialist — Native multimodal image generation & editing powerhouse",
+    "description": "Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's image generation and editing model on the Flash tier, succeeding Nano Banana 2 and Nano Banana Pro. It improves product recontextualization,...",
+    "abilityScore": null,
+    "powerRating": 50,
+    "contextLength": 65536,
+    "maxOutputTokens": 58982,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "image",
+      "text"
+    ],
+    "outputModalities": [
+      "image",
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 1.5,
+      "output": 7.5
+    },
+    "aaBenchmarks": null,
+    "designArenaTop": [],
+    "highlights": [
+      "Image Generation",
+      "Visual Editing",
+      "65K Context"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "063",
+    "id": "qwen/qwen3.8-max-0902",
+    "name": "Qwen3.8 Max",
+    "provider": "qwen",
+    "providerLabel": "Alibaba Qwen",
+    "releaseDate": "2026-09-02",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic B-Tier — AA Intelligence Index 33.7 (20–34.9 powerhouse)",
+    "description": "Qwen3.8 Max 0902 is an updated snapshot of Qwen3.8 Max from Alibaba's Qwen team. It is a 2.4-trillion-parameter mixture-of-experts model that accepts text, image, and video input and returns text,...",
+    "abilityScore": 33.7,
+    "powerRating": 70,
+    "contextLength": 1000000,
+    "maxOutputTokens": 131072,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 6
+    },
+    "aaBenchmarks": {
+      "intelligence": 33.7,
+      "coding": null,
+      "agentic": null,
+      "engineering": 39.3,
+      "finance": 45,
+      "strategy": 47.3,
+      "legal": 41,
+      "healthcare": 40.8,
+      "economics": 42.5,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "AA 33.7",
+      "1M Video+Vision",
+      "Reasoning"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "064",
+    "id": "openai/gpt-6.1-sol",
+    "name": "GPT-6.1 Sol",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2026-09-10",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — High-efficiency GPT-6.1 workhorse",
+    "description": "GPT-6.1 Sol is an upgrade to GPT-6 Sol from OpenAI, positioned below the flagship GPT-6 Astra in the GPT-6 series. It is suited for agentic coding, computer use, document-heavy professional...",
+    "abilityScore": 54.7,
+    "powerRating": 90,
+    "contextLength": 1050000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "file",
+      "image",
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 10
+    },
+    "aaBenchmarks": {
+      "intelligence": 54.7,
+      "coding": null,
+      "agentic": null,
+      "engineering": 59.4,
+      "finance": 56.2,
+      "strategy": 57.6,
+      "legal": 53.7,
+      "healthcare": 52,
+      "economics": 56.3,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "blender3d",
+        "elo": 1238,
+        "rank": 2,
+        "winRate": 60.1
+      },
+      {
+        "category": "svg",
+        "elo": 1407,
+        "rank": 2,
+        "winRate": 61.7
+      },
+      {
+        "category": "3d",
+        "elo": 1418,
+        "rank": 6,
+        "winRate": 59.9
+      },
+      {
+        "category": "codecategories",
+        "elo": 1413,
+        "rank": 7,
+        "winRate": 56.6
+      },
+      {
+        "category": "gamedev",
+        "elo": 1386,
+        "rank": 7,
+        "winRate": 58.4
+      }
+    ],
+    "highlights": [
+      "AA 54.7",
+      "1.05M Context",
+      "High Efficiency"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "065",
+    "id": "openai/gpt-6.1-terra",
+    "name": "GPT-6.1 Terra",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2026-09-10",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — AA Intelligence Index 51.4 (35–53.9 flagship class)",
+    "description": "GPT-6.1 Terra is the mid-tier model in OpenAI's GPT-6.1 series, priced below GPT-6.1 Sol. It is suited for everyday agentic, coding, and writing work, is particularly strong at understanding screenshots...",
+    "abilityScore": 51.4,
+    "powerRating": 87,
+    "contextLength": 1050000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "file",
+      "image",
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 1,
+      "output": 5
+    },
+    "aaBenchmarks": {
+      "intelligence": 51.4,
+      "coding": null,
+      "agentic": null,
+      "engineering": 54.8,
+      "finance": 49,
+      "strategy": 50,
+      "legal": 46.4,
+      "healthcare": 44.7,
+      "economics": 48.5,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "AA 51.4",
+      "1.05M Context",
+      "Scientific Reasoning"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "066",
+    "id": "mistralai/mistral-large-4-0",
+    "name": "Mistral Large 4",
+    "provider": "mistral",
+    "providerLabel": "Mistral AI",
+    "releaseDate": "2026-09-18",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic B-Tier — AA Intelligence Index 26.1 (20–34.9 powerhouse)",
+    "description": "Mistral Large 4 is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads. It offers a 1M-token context window with up...",
+    "abilityScore": 26.1,
+    "powerRating": 63,
+    "contextLength": 1048576,
+    "maxOutputTokens": 262144,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": true,
+    "huggingFaceId": "mistralai/Mistral-Large-4-1T-A52B",
+    "pricingPerMillion": {
+      "input": 0.7,
+      "output": 2.1
+    },
+    "aaBenchmarks": {
+      "intelligence": 26.1,
+      "coding": null,
+      "agentic": null,
+      "engineering": 33.4,
+      "finance": 39.1,
+      "strategy": 43.4,
+      "legal": 34.6,
+      "healthcare": 36.7,
+      "economics": 35.6,
+      "cyber": 50.9,
+      "openness": 38.9
+    },
+    "designArenaTop": [
+      {
+        "category": "gamedev",
+        "elo": 1312,
+        "rank": 17,
+        "winRate": 54.4
+      },
+      {
+        "category": "svg",
+        "elo": 1272,
+        "rank": 25,
+        "winRate": 44.9
+      },
+      {
+        "category": "asciiart",
+        "elo": 1195,
+        "rank": 27,
+        "winRate": 43.1
+      },
+      {
+        "category": "dataviz",
+        "elo": 1270,
+        "rank": 30,
+        "winRate": 51.3
+      },
+      {
+        "category": "uicomponent",
+        "elo": 1272,
+        "rank": 31,
+        "winRate": 49
+      }
+    ],
+    "highlights": [
+      "Mistral Apex",
+      "AA 26.1",
+      "1.05M Context"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "067",
+    "id": "meta/muse-spark-open",
+    "name": "Meta Muse Spark Open",
+    "provider": "meta",
+    "providerLabel": "Meta AI",
+    "releaseDate": "2026-09-20",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic B-Tier — AA Intelligence Index 24.9 (20–34.9 powerhouse)",
+    "description": "Muse Spark Open is a coding-optimized open-weight model. Trained specifically for agentic coding workflows, it delivers higher first-attempt accuracy, reliable tool calling, and deep codebase understanding across the repos developers...",
+    "abilityScore": 24.9,
+    "powerRating": 62,
+    "contextLength": 1048576,
+    "maxOutputTokens": 943718,
+    "parameters": "Undisclosed (Open-Weight)",
+    "parametersBillions": null,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text",
+      "image",
+      "video",
+      "file",
+      "audio"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": true,
+    "huggingFaceId": "meta-models/Muse-Spark-Open-816B-A42B",
+    "pricingPerMillion": {
+      "input": 1.25,
+      "output": 4.25
+    },
+    "aaBenchmarks": {
+      "intelligence": 24.9,
+      "coding": null,
+      "agentic": null,
+      "engineering": 35.1,
+      "finance": 42,
+      "strategy": 43.4,
+      "legal": 39.6,
+      "healthcare": 39.1,
+      "economics": 39.6,
+      "cyber": null,
+      "openness": 27.8
+    },
+    "designArenaTop": [
+      {
+        "category": "dataviz",
+        "elo": 1346,
+        "rank": 6,
+        "winRate": 62.3
+      },
+      {
+        "category": "website",
+        "elo": 1351,
+        "rank": 18,
+        "winRate": 51.5
+      },
+      {
+        "category": "codecategories",
+        "elo": 1345,
+        "rank": 20,
+        "winRate": 50.5
+      },
+      {
+        "category": "uicomponent",
+        "elo": 1292,
+        "rank": 21,
+        "winRate": 49
+      },
+      {
+        "category": "pdf",
+        "elo": 1147,
+        "rank": 34,
+        "winRate": 42.7
+      }
+    ],
+    "highlights": [
+      "AA 24.9",
+      "Full Omni-Input",
+      "Open Weights"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "068",
+    "id": "x-ai/grok-4.7",
+    "name": "Grok 4.7",
+    "provider": "x-ai",
+    "providerLabel": "xAI",
+    "releaseDate": "2026-09-21",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — AA Intelligence Index 35.4 (35–53.9 flagship class)",
+    "description": "Grok 4.7 is SpaceXSI's flagship model for coding, agentic tasks, and knowledge work, succeeding Grok 4.6. It is particularly strong at long-running software engineering tasks, verifying its own work, and...",
+    "abilityScore": 35.4,
+    "powerRating": 70,
+    "contextLength": 500000,
+    "maxOutputTokens": 450000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 6
+    },
+    "aaBenchmarks": {
+      "intelligence": 35.4,
+      "coding": null,
+      "agentic": null,
+      "engineering": 41.7,
+      "finance": 51.7,
+      "strategy": 54.8,
+      "legal": 47.2,
+      "healthcare": 46.6,
+      "economics": 45.7,
+      "cyber": 56.4,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "spreadsheet",
+        "elo": 1408,
+        "rank": 2,
+        "winRate": 72.2
+      },
+      {
+        "category": "blender3d",
+        "elo": 1163,
+        "rank": 6,
+        "winRate": 60
+      },
+      {
+        "category": "mobileapps",
+        "elo": 1242,
+        "rank": 11,
+        "winRate": 53.5
+      },
+      {
+        "category": "svg",
+        "elo": 1307,
+        "rank": 19,
+        "winRate": 48.8
+      },
+      {
+        "category": "gamedev",
+        "elo": 1291,
+        "rank": 22,
+        "winRate": 50.7
+      }
+    ],
+    "highlights": [
+      "xAI Apex",
+      "AA 35.4",
+      "450K Output"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "069",
+    "id": "z-ai/glm-5.3",
+    "name": "GLM-5.3",
+    "provider": "z-ai",
+    "providerLabel": "Z.ai (Zhipu)",
+    "releaseDate": "2026-09-25",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic B-Tier — AA Intelligence Index 31.6 (20–34.9 powerhouse)",
+    "description": "GLM-5.3 is a large-scale reasoning model from Z.ai, built for complex software engineering and long-horizon agent tasks. It supports text input and output with a 1M-token context window, and improves...",
+    "abilityScore": 31.6,
+    "powerRating": 67,
+    "contextLength": 1048576,
+    "maxOutputTokens": 943718,
+    "parameters": "Undisclosed (MoE)",
+    "parametersBillions": null,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": false,
+    "isReasoning": true,
+    "isOpenWeight": true,
+    "huggingFaceId": "zai-org/GLM-5.3",
+    "pricingPerMillion": {
+      "input": 0.07,
+      "output": 1.4
+    },
+    "aaBenchmarks": {
+      "intelligence": 31.6,
+      "coding": null,
+      "agentic": null,
+      "engineering": 37.5,
+      "finance": 42.1,
+      "strategy": 47.4,
+      "legal": 35.8,
+      "healthcare": 39.3,
+      "economics": 37.3,
+      "cyber": 36.4,
+      "openness": 33.3
+    },
+    "designArenaTop": [
+      {
+        "category": "htmlslides",
+        "elo": 1189,
+        "rank": 2,
+        "winRate": 39.1
+      },
+      {
+        "category": "webapps",
+        "elo": 1270,
+        "rank": 9,
+        "winRate": 54.2
+      },
+      {
+        "category": "python-pptxslides",
+        "elo": 1217,
+        "rank": 10,
+        "winRate": 47.6
+      },
+      {
+        "category": "pdf",
+        "elo": 1245,
+        "rank": 13,
+        "winRate": 59.3
+      },
+      {
+        "category": "svg",
+        "elo": 1292,
+        "rank": 21,
+        "winRate": 50.8
+      }
+    ],
+    "highlights": [
+      "AA 31.6",
+      "1.05M Context",
+      "Long-Horizon Agent"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "070",
+    "id": "nvidia/nemotron-3.5-super-vl",
+    "name": "Nemotron 3.5 Super VL",
+    "provider": "nvidia",
+    "providerLabel": "NVIDIA",
+    "releaseDate": "2026-10-01",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "rare",
+    "tierReason": "Rare C-Tier — AA Intelligence Index 13.6 (< 20 efficient/specialized)",
+    "description": "NVIDIA Nemotron 3.5 Super VL is an open multimodal mixture-of-experts model from NVIDIA, with 12B active parameters out of 120B total. It takes text, images, documents, GUI screenshots, and video...",
+    "abilityScore": 13.6,
+    "powerRating": 50,
+    "contextLength": 1048576,
+    "maxOutputTokens": 131072,
+    "parameters": "120B (12B active MoE)",
+    "parametersBillions": 120,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": true,
+    "huggingFaceId": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+    "pricingPerMillion": {
+      "input": 0.15,
+      "output": 0.45
+    },
+    "aaBenchmarks": {
+      "intelligence": 13.6,
+      "coding": null,
+      "agentic": null,
+      "engineering": 23.5,
+      "finance": 26.7,
+      "strategy": 21.8,
+      "legal": 25.3,
+      "healthcare": 21,
+      "economics": 26.1,
+      "cyber": null,
+      "openness": 83.3
+    },
+    "designArenaTop": [
+      {
+        "category": "pdf",
+        "elo": 1084,
+        "rank": 46,
+        "winRate": 35.9
+      },
+      {
+        "category": "uicomponent",
+        "elo": 1140,
+        "rank": 87,
+        "winRate": 32.5
+      },
+      {
+        "category": "website",
+        "elo": 1206,
+        "rank": 93,
+        "winRate": 34.6
+      },
+      {
+        "category": "3d",
+        "elo": 1089,
+        "rank": 94,
+        "winRate": 28.5
+      },
+      {
+        "category": "codecategories",
+        "elo": 1189,
+        "rank": 95,
+        "winRate": 31.9
+      }
+    ],
+    "highlights": [
+      "120B / 12B Active",
+      "1.05M Video",
+      "Open Weights"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "071",
+    "id": "meta/muse-ember",
+    "name": "Meta Muse Ember",
+    "provider": "meta",
+    "providerLabel": "Meta AI",
+    "releaseDate": "2026-10-05",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — AA Intelligence Index 36.1 (35–53.9 flagship class)",
+    "description": "Muse Ember is the smallest and most efficient model from Meta that’s designed for complex reasoning execution and the work agents repeat all day: tool calls, coding agent subtasks, routing,...",
+    "abilityScore": 36.1,
+    "powerRating": 72,
+    "contextLength": 1048576,
+    "maxOutputTokens": 943718,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "video",
+      "file",
+      "audio"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 0.1,
+      "output": 0.5
+    },
+    "aaBenchmarks": {
+      "intelligence": 36.1,
+      "coding": null,
+      "agentic": null,
+      "engineering": 41.8,
+      "finance": 44.6,
+      "strategy": 48.7,
+      "legal": 38.5,
+      "healthcare": 41.3,
+      "economics": 41,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "website",
+        "elo": 1379,
+        "rank": 7,
+        "winRate": 59.5
+      },
+      {
+        "category": "codecategories",
+        "elo": 1399,
+        "rank": 11,
+        "winRate": 60.6
+      },
+      {
+        "category": "3d",
+        "elo": 1355,
+        "rank": 12,
+        "winRate": 61.5
+      },
+      {
+        "category": "dataviz",
+        "elo": 1313,
+        "rank": 13,
+        "winRate": 60.1
+      },
+      {
+        "category": "gamedev",
+        "elo": 1314,
+        "rank": 15,
+        "winRate": 59.3
+      }
+    ],
+    "highlights": [
+      "AA 36.1",
+      "Audio+Video+PDF",
+      "1.05M Context"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "072",
+    "id": "google/gemini-4-argon",
+    "name": "Gemini 4 Argon",
+    "provider": "google",
+    "providerLabel": "Google DeepMind",
+    "releaseDate": "2026-10-08",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — AA Intelligence Index 50.5 (35–53.9 flagship class)",
+    "description": "Gemini 4 Argon is Google's flagship reasoning model, built for complex software engineering, deep mathematical and scientific problem solving, and autonomous multi-step agents. Google trained it to keep context across...",
+    "abilityScore": 50.5,
+    "powerRating": 86,
+    "contextLength": 1048576,
+    "maxOutputTokens": 943718,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "audio",
+      "file",
+      "image",
+      "text",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 10
+    },
+    "aaBenchmarks": {
+      "intelligence": 50.5,
+      "coding": null,
+      "agentic": null,
+      "engineering": 57.4,
+      "finance": 55.9,
+      "strategy": 57.2,
+      "legal": 54.6,
+      "healthcare": 51.3,
+      "economics": 52.6,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "agenticgamedev",
+        "elo": 1266,
+        "rank": 1,
+        "winRate": 51.1
+      },
+      {
+        "category": "blender3d",
+        "elo": 1338,
+        "rank": 1,
+        "winRate": 65.8
+      },
+      {
+        "category": "svg",
+        "elo": 1388,
+        "rank": 3,
+        "winRate": 61.7
+      },
+      {
+        "category": "webapps",
+        "elo": 1277,
+        "rank": 7,
+        "winRate": 48.3
+      },
+      {
+        "category": "codetovideo",
+        "elo": 1242,
+        "rank": 9,
+        "winRate": 59.6
+      }
+    ],
+    "highlights": [
+      "AA 50.5",
+      "1.05M Omni",
+      "Gemini 4 Gen"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "073",
+    "id": "meta/muse-wonder",
+    "name": "Meta Muse Wonder",
+    "provider": "meta",
+    "providerLabel": "Meta AI",
+    "releaseDate": "2026-10-12",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — AA Intelligence Index 43.7 (35–53.9 flagship class)",
+    "description": "Muse Wonder is a frontier reasoning model from Meta, designed for complex personal and professional agentic tasks. It accepts text, images, video, audio, and PDF documents and returns text, with...",
+    "abilityScore": 43.7,
+    "powerRating": 80,
+    "contextLength": 1048576,
+    "maxOutputTokens": 943718,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "video",
+      "file",
+      "audio"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 4,
+      "output": 20
+    },
+    "aaBenchmarks": {
+      "intelligence": 43.7,
+      "coding": null,
+      "agentic": null,
+      "engineering": 49.7,
+      "finance": 51.1,
+      "strategy": 54.5,
+      "legal": 46.9,
+      "healthcare": 48.7,
+      "economics": 49.5,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "website",
+        "elo": 1427,
+        "rank": 1,
+        "winRate": 63.7
+      },
+      {
+        "category": "codecategories",
+        "elo": 1445,
+        "rank": 2,
+        "winRate": 62.5
+      },
+      {
+        "category": "gamedev",
+        "elo": 1396,
+        "rank": 5,
+        "winRate": 61.7
+      },
+      {
+        "category": "uicomponent",
+        "elo": 1360,
+        "rank": 6,
+        "winRate": 62.1
+      },
+      {
+        "category": "htmlslides",
+        "elo": 1127,
+        "rank": 7,
+        "winRate": 14.2
+      }
+    ],
+    "highlights": [
+      "Meta Flagship",
+      "AA 43.7",
+      "1.05M Omni"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "074",
+    "id": "minimax/minimax-m3.1-flash",
+    "name": "MiniMax M3.1 Flash",
+    "provider": "minimax",
+    "providerLabel": "MiniMax",
+    "releaseDate": "2026-10-14",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic B-Tier — AA Intelligence Index 29.1 (20–34.9 powerhouse)",
+    "description": "MiniMax-M3.1-Flash is a multimodal model from MiniMax. Compared with M3, it delivers significant improvements across multiple benchmarks, particularly in complex agentic tasks, coding, and cybersecurity. It is built for complex,...",
+    "abilityScore": 29.1,
+    "powerRating": 66,
+    "contextLength": 1048576,
+    "maxOutputTokens": 524288,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": true,
+    "huggingFaceId": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "pricingPerMillion": {
+      "input": 0.15,
+      "output": 0.6
+    },
+    "aaBenchmarks": {
+      "intelligence": 29.1,
+      "coding": null,
+      "agentic": null,
+      "engineering": 34.3,
+      "finance": 39.1,
+      "strategy": 50.8,
+      "legal": 33,
+      "healthcare": 36.8,
+      "economics": 37.4,
+      "cyber": null,
+      "openness": 27.8
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "AA 29.1",
+      "Cyber & Coding",
+      "1.05M Video"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "075",
+    "id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2026-10-15",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — AA Intelligence Index 36.5 (35–53.9 flagship class)",
+    "description": "Claude Haiku 5.5 is Anthropic's small, fast model for high-volume, cost-sensitive work such as summarization, subagents, and browser use. It succeeds Claude Haiku 4.5 with stronger coding, computer use, and...",
+    "abilityScore": 36.5,
+    "powerRating": 72,
+    "contextLength": 1000000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": false,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 0.1,
+      "output": 0.5
+    },
+    "aaBenchmarks": {
+      "intelligence": 36.5,
+      "coding": null,
+      "agentic": null,
+      "engineering": 42.6,
+      "finance": 43.6,
+      "strategy": 39.1,
+      "legal": 38.7,
+      "healthcare": 37.5,
+      "economics": 42.7,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "gamedev",
+        "elo": 1312,
+        "rank": 16,
+        "winRate": 52.9
+      },
+      {
+        "category": "3d",
+        "elo": 1304,
+        "rank": 18,
+        "winRate": 54.8
+      },
+      {
+        "category": "codetovideo",
+        "elo": 1135,
+        "rank": 20,
+        "winRate": 44.3
+      },
+      {
+        "category": "pdf",
+        "elo": 1197,
+        "rank": 24,
+        "winRate": 53.2
+      },
+      {
+        "category": "codecategories",
+        "elo": 1336,
+        "rank": 24,
+        "winRate": 50.7
+      }
+    ],
+    "highlights": [
+      "AA 36.5 Compact",
+      "1M Context",
+      "High Speed"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "076",
+    "id": "deepseek/deepseek-v4.1-flash-1017",
+    "name": "DeepSeek V4.1 Flash",
+    "provider": "deepseek",
+    "providerLabel": "DeepSeek",
+    "releaseDate": "2026-10-17",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "epic",
+    "tierReason": "Epic B-Tier — AA Intelligence Index 32.4 (20–34.9 powerhouse)",
+    "description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served by DeepSeek under the `deepseek-flash` API model name. V4.1 Flash is a sparse mixture-of-experts model...",
+    "abilityScore": 32.4,
+    "powerRating": 69,
+    "contextLength": 1048576,
+    "maxOutputTokens": 393216,
+    "parameters": "Undisclosed (MoE)",
+    "parametersBillions": null,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text",
+      "image"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": true,
+    "huggingFaceId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "pricingPerMillion": {
+      "input": 0.15,
+      "output": 0.6
+    },
+    "aaBenchmarks": {
+      "intelligence": 32.4,
+      "coding": null,
+      "agentic": null,
+      "engineering": 37.5,
+      "finance": 42.2,
+      "strategy": 49.2,
+      "legal": 37.7,
+      "healthcare": 41.3,
+      "economics": 38.5,
+      "cyber": 56.8,
+      "openness": 44.4
+    },
+    "designArenaTop": [
+      {
+        "category": "spreadsheet",
+        "elo": 1269,
+        "rank": 9,
+        "winRate": 47.8
+      },
+      {
+        "category": "3d",
+        "elo": 1331,
+        "rank": 16,
+        "winRate": 48.1
+      },
+      {
+        "category": "website",
+        "elo": 1342,
+        "rank": 20,
+        "winRate": 51.7
+      },
+      {
+        "category": "codecategories",
+        "elo": 1342,
+        "rank": 22,
+        "winRate": 48.9
+      },
+      {
+        "category": "svg",
+        "elo": 1292,
+        "rank": 22,
+        "winRate": 50.7
+      }
+    ],
+    "highlights": [
+      "AA 32.4",
+      "1.05M Vision",
+      "Ultra-Low Cost"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "077",
+    "id": "anthropic/claude-sonnet-5.5",
+    "name": "Claude Sonnet 5.5",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2026-10-20",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — Everyday coding and writing model",
+    "description": "Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a direct upgrade. It is especially strong at building features, fixing bugs, and producing...",
+    "abilityScore": 54.7,
+    "powerRating": 90,
+    "contextLength": 1000000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 10
+    },
+    "aaBenchmarks": {
+      "intelligence": 54.7,
+      "coding": null,
+      "agentic": null,
+      "engineering": 58.6,
+      "finance": 55.8,
+      "strategy": 58.1,
+      "legal": 52.2,
+      "healthcare": 54.2,
+      "economics": 54.1,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "asciiart",
+        "elo": 1405,
+        "rank": 2,
+        "winRate": 71
+      },
+      {
+        "category": "uicomponent",
+        "elo": 1374,
+        "rank": 2,
+        "winRate": 62.2
+      },
+      {
+        "category": "blender3d",
+        "elo": 1230,
+        "rank": 3,
+        "winRate": 59.2
+      },
+      {
+        "category": "codetovideo",
+        "elo": 1322,
+        "rank": 3,
+        "winRate": 70.7
+      },
+      {
+        "category": "fullstack",
+        "elo": 1428,
+        "rank": 3,
+        "winRate": 64
+      }
+    ],
+    "highlights": [
+      "AA 54.7",
+      "1M Context",
+      "Balanced Titan"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "078",
+    "id": "moonshotai/kimi-k3.1-pro",
+    "name": "Kimi K3.1 Pro",
+    "provider": "moonshot",
+    "providerLabel": "Moonshot AI",
+    "releaseDate": "2026-10-23",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — AA Intelligence Index 46.6 (35–53.9 flagship class)",
+    "description": "Kimi K3.1 Pro is Moonshot AI's flagship open-weight multimodal reasoning model and a post-trained successor to Kimi K3, with a 1M-token context window. It is built for long-horizon coding, 3D...",
+    "abilityScore": 46.6,
+    "powerRating": 82,
+    "contextLength": 1048576,
+    "maxOutputTokens": 943718,
+    "parameters": "2.8T+ MoE",
+    "parametersBillions": 2800,
+    "architectureType": "MoE",
+    "inputModalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": true,
+    "huggingFaceId": "moonshotai/Kimi-K3.1-Pro",
+    "pricingPerMillion": {
+      "input": 0.253,
+      "output": 8.8
+    },
+    "aaBenchmarks": {
+      "intelligence": 46.6,
+      "coding": null,
+      "agentic": null,
+      "engineering": 51,
+      "finance": 53.3,
+      "strategy": 57.6,
+      "legal": 49.2,
+      "healthcare": 51.6,
+      "economics": 49.9,
+      "cyber": 64.1,
+      "openness": 33.3
+    },
+    "designArenaTop": [
+      {
+        "category": "python-pptxslides",
+        "elo": 1286,
+        "rank": 3,
+        "winRate": 60.6
+      },
+      {
+        "category": "spreadsheet",
+        "elo": 1320,
+        "rank": 4,
+        "winRate": 62.5
+      },
+      {
+        "category": "svg",
+        "elo": 1372,
+        "rank": 4,
+        "winRate": 61.2
+      },
+      {
+        "category": "fullstack",
+        "elo": 1390,
+        "rank": 5,
+        "winRate": 61.3
+      },
+      {
+        "category": "webapps",
+        "elo": 1294,
+        "rank": 5,
+        "winRate": 60.4
+      }
+    ],
+    "highlights": [
+      "Open-Weight Apex",
+      "AA 46.6",
+      "1.05M Video+Vision"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "079",
+    "id": "anthropic/claude-opus-5.5",
+    "name": "Claude Opus 5.5",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2026-10-25",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "mythic",
+    "tierReason": "Mythic S-Tier — AA Intelligence Index 59.1 (>= 54 frontier apex)",
+    "description": "Claude Opus 5.5 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5. It is particularly strong at multi-step changes in large codebases, code...",
+    "abilityScore": 59.1,
+    "powerRating": 94,
+    "contextLength": 1000000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 4,
+      "output": 20
+    },
+    "aaBenchmarks": {
+      "intelligence": 59.1,
+      "coding": null,
+      "agentic": null,
+      "engineering": 65.3,
+      "finance": 59.4,
+      "strategy": 61.4,
+      "legal": 58,
+      "healthcare": 57.9,
+      "economics": 60.3,
+      "cyber": 28.7,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "androidnative",
+        "elo": 1402,
+        "rank": 1,
+        "winRate": 75.8
+      },
+      {
+        "category": "dataviz",
+        "elo": 1379,
+        "rank": 1,
+        "winRate": 63.4
+      },
+      {
+        "category": "codetovideo",
+        "elo": 1333,
+        "rank": 2,
+        "winRate": 72.8
+      },
+      {
+        "category": "fullstack",
+        "elo": 1449,
+        "rank": 2,
+        "winRate": 69.1
+      },
+      {
+        "category": "gamedev",
+        "elo": 1438,
+        "rank": 2,
+        "winRate": 66.8
+      }
+    ],
+    "highlights": [
+      "AA 59.1",
+      "1M Context",
+      "Flagship Reasoning"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "080",
+    "id": "anthropic/claude-fable-5.2",
+    "name": "Claude Fable 5.2",
+    "provider": "anthropic",
+    "providerLabel": "Anthropic",
+    "releaseDate": "2026-11-09",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "mythic",
+    "tierReason": "Mythic S-Tier — AA Intelligence Index 64.8 (>= 54 frontier apex)",
+    "description": "Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in coding, reasoning, and vision. In prerelease testing it completed otherwise-infeasible...",
+    "abilityScore": 64.8,
+    "powerRating": 99,
+    "contextLength": 1000000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "file"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 8,
+      "output": 40
+    },
+    "aaBenchmarks": {
+      "intelligence": 64.8,
+      "coding": null,
+      "agentic": null,
+      "engineering": 72.8,
+      "finance": 64.7,
+      "strategy": 67.4,
+      "legal": 63.3,
+      "healthcare": 65.4,
+      "economics": 66.5,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "codetovideo",
+        "elo": 1452,
+        "rank": 1,
+        "winRate": 83.1
+      },
+      {
+        "category": "fullstack",
+        "elo": 1471,
+        "rank": 1,
+        "winRate": 73
+      },
+      {
+        "category": "spreadsheet",
+        "elo": 1421,
+        "rank": 1,
+        "winRate": 73.7
+      },
+      {
+        "category": "webapps",
+        "elo": 1335,
+        "rank": 1,
+        "winRate": 64.8
+      },
+      {
+        "category": "3d",
+        "elo": 1511,
+        "rank": 1,
+        "winRate": 75.5
+      }
+    ],
+    "highlights": [
+      "#1 AA Index (64.8)",
+      "Anthropic Apex",
+      "1M Context"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "081",
+    "id": "google/gemini-4-carbon",
+    "name": "Gemini 4 Carbon",
+    "provider": "google",
+    "providerLabel": "Google DeepMind",
+    "releaseDate": "2026-11-10",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "mythic",
+    "tierReason": "Mythic S-Tier — AA Intelligence Index 60.1 (>= 54 frontier apex)",
+    "description": "Gemini 4 Carbon is a frontier Gemini 4 model from Google for coding, agentic and complex reasoning work. It takes text, image, audio, video and file input, supports long decode...",
+    "abilityScore": 60.1,
+    "powerRating": 95,
+    "contextLength": 1048576,
+    "maxOutputTokens": 943718,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "audio",
+      "file",
+      "image",
+      "text",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 10
+    },
+    "aaBenchmarks": {
+      "intelligence": 60.1,
+      "coding": null,
+      "agentic": null,
+      "engineering": 65.4,
+      "finance": 62.6,
+      "strategy": 60.9,
+      "legal": 62,
+      "healthcare": 56.8,
+      "economics": 59.6,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "pdf",
+        "elo": 1321,
+        "rank": 1,
+        "winRate": 67.9
+      },
+      {
+        "category": "svg",
+        "elo": 1458,
+        "rank": 1,
+        "winRate": 69.5
+      },
+      {
+        "category": "3d",
+        "elo": 1471,
+        "rank": 3,
+        "winRate": 74.2
+      },
+      {
+        "category": "mobileapps",
+        "elo": 1288,
+        "rank": 4,
+        "winRate": 60.5
+      },
+      {
+        "category": "codecategories",
+        "elo": 1433,
+        "rank": 4,
+        "winRate": 63.7
+      }
+    ],
+    "highlights": [
+      "AA 60.1",
+      "SVG & PDF #1",
+      "1.05M Omni"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "082",
+    "id": "google/gemini-4-hydrogen",
+    "name": "Gemini 4 Hydrogen",
+    "provider": "google",
+    "providerLabel": "Google DeepMind",
+    "releaseDate": "2026-11-12",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — High-efficiency Gemini 4 workhorse",
+    "description": "Gemini 4 Hydrogen is the high-efficiency workhorse model of the Gemini 4 family from Google, built for high-throughput agentic workflows, coding and multi-model routing at lower cost and latency than...",
+    "abilityScore": 54.1,
+    "powerRating": 90,
+    "contextLength": 1048576,
+    "maxOutputTokens": 943718,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "audio",
+      "file",
+      "image",
+      "text",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 1.5,
+      "output": 7.5
+    },
+    "aaBenchmarks": {
+      "intelligence": 54.1,
+      "coding": null,
+      "agentic": null,
+      "engineering": 60.2,
+      "finance": 58.1,
+      "strategy": 57.7,
+      "legal": 56.7,
+      "healthcare": 53.3,
+      "economics": 55,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "asciiart",
+        "elo": 1448,
+        "rank": 1,
+        "winRate": 71.8
+      },
+      {
+        "category": "codetovideo",
+        "elo": 1308,
+        "rank": 4,
+        "winRate": 67.9
+      },
+      {
+        "category": "mobileapps",
+        "elo": 1278,
+        "rank": 5,
+        "winRate": 59.1
+      },
+      {
+        "category": "pdf",
+        "elo": 1272,
+        "rank": 5,
+        "winRate": 61.6
+      },
+      {
+        "category": "3d",
+        "elo": 1400,
+        "rank": 8,
+        "winRate": 66.7
+      }
+    ],
+    "highlights": [
+      "AA 54.1",
+      "ASCII Art #1",
+      "Workhorse Titan"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "083",
+    "id": "qwen/qwen4-max",
+    "name": "Qwen4 Max",
+    "provider": "qwen",
+    "providerLabel": "Alibaba Qwen",
+    "releaseDate": "2026-11-15",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — AA Intelligence Index 42.8 (35–53.9 flagship class)",
+    "description": "Qwen4 Max is the flagship model in Alibaba's Qwen4 series. It accepts text, image, and video input and returns text, with a 1M-token context window and reasoning enabled by default....",
+    "abilityScore": 42.8,
+    "powerRating": 79,
+    "contextLength": 1000000,
+    "maxOutputTokens": 131072,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 1.425,
+      "output": 4.275
+    },
+    "aaBenchmarks": {
+      "intelligence": 42.8,
+      "coding": null,
+      "agentic": null,
+      "engineering": 50,
+      "finance": 54.1,
+      "strategy": 56.9,
+      "legal": 49.6,
+      "healthcare": 48.2,
+      "economics": 51.3,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "Alibaba Apex",
+      "AA 42.8",
+      "1M Multimodal"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "084",
+    "id": "openai/gpt-6.2-astra",
+    "name": "GPT-6.2 Astra",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2026-11-17",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "mythic",
+    "tierReason": "Mythic S-Tier — AA Intelligence Index 62.2 (>= 54 frontier apex)",
+    "description": "GPT-6.2 Astra is the flagship model in the GPT-6.2 series from OpenAI, built for the hardest projects. It is suited for real-world engineering, professional work and scientific research, with stronger...",
+    "abilityScore": 62.2,
+    "powerRating": 97,
+    "contextLength": 1050000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "file",
+      "image",
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 8,
+      "output": 40
+    },
+    "aaBenchmarks": {
+      "intelligence": 62.2,
+      "coding": null,
+      "agentic": null,
+      "engineering": 66.7,
+      "finance": 60.9,
+      "strategy": 63.3,
+      "legal": 58.7,
+      "healthcare": 57,
+      "economics": 61.1,
+      "cyber": 40.8,
+      "openness": null
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "OpenAI Apex",
+      "AA 62.2",
+      "1.05M Context"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "085",
+    "id": "openai/gpt-6.2-sol",
+    "name": "GPT-6.2 Sol",
+    "provider": "openai",
+    "providerLabel": "OpenAI",
+    "releaseDate": "2026-11-17",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "legendary",
+    "tierReason": "Legendary A-Tier — Versatile GPT-6.2 workhorse",
+    "description": "GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series. It is an efficient, versatile model for everyday work, suited...",
+    "abilityScore": 57.3,
+    "powerRating": 93,
+    "contextLength": 1050000,
+    "maxOutputTokens": 128000,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "file",
+      "image",
+      "text"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 2,
+      "output": 10
+    },
+    "aaBenchmarks": {
+      "intelligence": 57.3,
+      "coding": null,
+      "agentic": null,
+      "engineering": 61.2,
+      "finance": 57.2,
+      "strategy": 59.4,
+      "legal": 55,
+      "healthcare": 53.3,
+      "economics": 57.4,
+      "cyber": 37.7,
+      "openness": null
+    },
+    "designArenaTop": [],
+    "highlights": [
+      "AA 57.3",
+      "1.05M Context",
+      "Everyday Frontier"
+    ],
+    "source": "openrouter"
+  },
+  {
+    "cardNumber": "086",
+    "id": "google/gemini-4-neon",
+    "name": "Gemini 4 Neon",
+    "provider": "google",
+    "providerLabel": "Google DeepMind",
+    "releaseDate": "2026-11-18",
+    "year": 2026,
+    "era": "frontier",
+    "tier": "mythic",
+    "tierReason": "Mythic S-Tier — AA Intelligence Index 61.5 (>= 54 frontier apex)",
+    "description": "Gemini 4 Neon is a fast, mid-priced model in the Gemini 4 family from Google, built for coding and agentic work. It is suited for repository and terminal coding, web...",
+    "abilityScore": 61.5,
+    "powerRating": 97,
+    "contextLength": 1048576,
+    "maxOutputTokens": 943718,
+    "parameters": "Undisclosed",
+    "parametersBillions": null,
+    "architectureType": "Proprietary",
+    "inputModalities": [
+      "audio",
+      "file",
+      "image",
+      "text",
+      "video"
+    ],
+    "outputModalities": [
+      "text"
+    ],
+    "isMultimodal": true,
+    "isReasoning": true,
+    "isOpenWeight": false,
+    "huggingFaceId": null,
+    "pricingPerMillion": {
+      "input": 3,
+      "output": 15
+    },
+    "aaBenchmarks": {
+      "intelligence": 61.5,
+      "coding": null,
+      "agentic": null,
+      "engineering": 67,
+      "finance": 65.1,
+      "strategy": 63.8,
+      "legal": 63.8,
+      "healthcare": 60.1,
+      "economics": 61.9,
+      "cyber": null,
+      "openness": null
+    },
+    "designArenaTop": [
+      {
+        "category": "3d",
+        "elo": 1487,
+        "rank": 2,
+        "winRate": 75.5
+      },
+      {
+        "category": "fullstack",
+        "elo": 1394,
+        "rank": 4,
+        "winRate": 62.6
+      },
+      {
+        "category": "webapps",
+        "elo": 1299,
+        "rank": 4,
+        "winRate": 61.8
+      },
+      {
+        "category": "codecategories",
+        "elo": 1430,
+        "rank": 5,
+        "winRate": 63
+      },
+      {
+        "category": "website",
+        "elo": 1384,
+        "rank": 5,
+        "winRate": 58.3
+      }
+    ],
+    "highlights": [
+      "AA 61.5",
+      "3D Rank #2",
+      "1.05M Omni"
+    ],
+    "source": "openrouter"
+  }
+]
