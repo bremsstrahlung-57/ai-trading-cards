@@ -10,7 +10,7 @@ interface ModelTradingCardProps {
   model: AiModelCard;
   isCompared: boolean;
   onToggleCompare: (model: AiModelCard) => void;
-  onInspect: (model: AiModelCard, source: DOMRect) => void;
+  onInspect: (model: AiModelCard) => void;
 }
 
 function tiltCard(event: PointerEvent<HTMLDivElement>) {
@@ -49,10 +49,7 @@ export function ModelTradingCard({ model, isCompared, onToggleCompare, onInspect
           type="button"
           aria-label={`Inspect ${model.name}`}
           aria-haspopup="dialog"
-          onClick={(event) => {
-            const bounds = event.currentTarget.getBoundingClientRect();
-            onInspect(model, bounds);
-          }}
+          onClick={() => onInspect(model)}
         />
         <div className="card-topline">
           <span className="card-provider" title={model.providerLabel}>{model.providerLabel}</span>

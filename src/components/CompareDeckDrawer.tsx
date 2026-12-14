@@ -98,7 +98,7 @@ export function CompareDeckDrawer({
         </div>
 
         {/* Expanded Comparison Table */}
-        {expanded && (
+        <div className="deck-panel" data-expanded={expanded} inert={!expanded}>
           <div className="deck-scroll">
             <table aria-label="Model comparison" className="text-left">
               <thead>
@@ -206,7 +206,7 @@ export function CompareDeckDrawer({
               </tbody>
             </table>
           </div>
-        )}
+        </div>
       </div>
     </div>
   );

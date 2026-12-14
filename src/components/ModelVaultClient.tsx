@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   Clock,
   Moon,
@@ -42,6 +42,49 @@ type ModalityFilter =
 
 const TIER_ORDER: CardTier[] = ["mythic", "legendary", "epic", "rare", "uncommon", "common", "origin"];
 
+function fadeOnSwitch(element: HTMLElement | null) {
+  if (element && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    element.animate([{ opacity: 0.85 }, { opacity: 1 }], { duration: 130, easing: "ease-out" });
+  }
+}
+
+function SelectionGroup({ className, label, selection, children }: {
+  className: string;
+  label: string;
+  selection: string;
+  children: ReactNode;
+}) {
+  const groupRef = useRef<HTMLDivElement>(null);
+  const highlightRef = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const group = groupRef.current;
+    const highlight = highlightRef.current;
+    const selected = group?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
+    if (!group || !highlight || !selected) return;
+
+    const alignHighlight = () => {
+      highlight.style.translate = `${selected.offsetLeft}px ${selected.offsetTop}px`;
+      highlight.style.width = `${selected.offsetWidth}px`;
+      highlight.style.height = `${selected.offsetHeight}px`;
+      highlight.hidden = false;
+    };
+
+    alignHighlight();
+    const observer = new ResizeObserver(alignHighlight);
+    observer.observe(group);
+    group.querySelectorAll("button").forEach((button) => observer.observe(button));
+    return () => observer.disconnect();
+  }, [selection]);
+
+  return (
+    <div ref={groupRef} className={`selection-group ${className}`} role="group" aria-label={label}>
+      <span ref={highlightRef} className="selection-highlight" aria-hidden="true" hidden />
+      {children}
+    </div>
+  );
+}
+
 export function ModelVaultClient({ models }: ModelVaultClientProps) {
   const [search, setSearch] = useState("");
   const [tierFilter, setTierFilter] = useState<CardTier | "all">("all");
@@ -51,10 +94,11 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
   const [sortBy, setSortBy] = useState<SortKey>("power");
   const [timelineOrder, setTimelineOrder] = useState<"chronological" | "newest">("chronological");
   const [viewMode, setViewMode] = useState<"grid" | "timeline">("grid");
+  const resultsRef = useRef<HTMLDivElement>(null);
   const activeSort = viewMode === "timeline" ? timelineOrder : sortBy;
   const [showTierGuide, setShowTierGuide] = useState(false);
 
-  const [inspection, setInspection] = useState<{ model: AiModelCard; source?: DOMRect } | null>(null);
+  const [inspectedModel, setInspectedModel] = useState<AiModelCard | null>(null);
   const [compareIds, setCompareIds] = useState<string[]>([]);
 
   const providersInDeck = useMemo(() => {
@@ -179,8 +223,10 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
     });
   }
 
-  function inspect(model: AiModelCard, source?: DOMRect) {
-    setInspection({ model, source });
+  function switchView(mode: typeof viewMode) {
+    if (mode === viewMode) return;
+    setViewMode(mode);
+    fadeOnSwitch(resultsRef.current);
   }
 
   function resetFilters() {
@@ -202,10 +248,11 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
       <header className="vault-header vault-wrap">
         <div className="brand-bar">
           <Image src="/modeldex.png" alt="ModelDex" width={54} height={54} priority />
-          <button type="button" onClick={() => {
+          <button type="button" onClick={(event) => {
             const root = document.documentElement;
             const theme = root.dataset.theme === "dark" ? "light" : "dark";
             root.dataset.theme = theme;
+            fadeOnSwitch(event.currentTarget);
             try {
               localStorage.setItem("modeldex-theme", theme);
             } catch {
@@ -250,18 +297,18 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
       <main id="collection" className="vault-wrap vault-main">
         <div className="collection-header">
           <h2>{viewMode === "grid" ? "The collection" : "Release timeline"}</h2>
-          <div className="view-switch" role="group" aria-label="Collection view">
-            <button type="button" aria-pressed={viewMode === "grid"} onClick={() => setViewMode("grid")}>
+          <SelectionGroup className="view-switch" label="Collection view" selection={viewMode}>
+            <button type="button" aria-pressed={viewMode === "grid"} onClick={() => switchView("grid")}>
               <LayoutGrid size={16} aria-hidden="true" /> Cards
             </button>
-            <button type="button" aria-pressed={viewMode === "timeline"} onClick={() => setViewMode("timeline")}>
+            <button type="button" aria-pressed={viewMode === "timeline"} onClick={() => switchView("timeline")}>
               <Clock size={16} aria-hidden="true" /> Timeline
             </button>
-          </div>
+          </SelectionGroup>
         </div>
 
         <div className="tier-strip">
-          <div className="tier-filters" role="group" aria-label="Filter by card tier">
+          <SelectionGroup className="tier-filters" label="Filter by card tier" selection={tierFilter}>
             <button type="button" aria-pressed={tierFilter === "all"} onClick={() => setTierFilter("all")}>
               All cards
             </button>
@@ -277,7 +324,7 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
                 <span className="tier-count">{tierCounts[tier]}</span>
               </button>
             ))}
-          </div>
+          </SelectionGroup>
           <button className="tier-guide-toggle" type="button" aria-expanded={showTierGuide} onClick={() => setShowTierGuide(!showTierGuide)}>
             <Info size={16} aria-hidden="true" /> Tier guide
           </button>
@@ -358,45 +405,47 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
           )}
         </div>
 
-        {filtered.length === 0 ? (
-          <div className="collection-empty">
-            <p>No cards match those filters.</p>
-            <button type="button" onClick={resetFilters}>Clear filters</button>
-          </div>
-        ) : viewMode === "grid" ? (
-          <ModelCardGrid
-            models={filtered}
-            comparedIds={comparedSet}
-            onToggleCompare={toggleCompare}
-            onInspect={inspect}
-          />
-        ) : (
-          <TimelineView
-            models={filtered}
-            comparedIds={comparedSet}
-            onToggleCompare={toggleCompare}
-            onInspect={inspect}
-          />
-        )}
+        <div ref={resultsRef}>
+          {filtered.length === 0 ? (
+            <div className="collection-empty">
+              <p>No cards match those filters.</p>
+              <button type="button" onClick={resetFilters}>Clear filters</button>
+            </div>
+          ) : viewMode === "grid" ? (
+            <ModelCardGrid
+              models={filtered}
+              comparedIds={comparedSet}
+              onToggleCompare={toggleCompare}
+              onInspect={setInspectedModel}
+            />
+          ) : (
+            <TimelineView
+              models={filtered}
+              comparedIds={comparedSet}
+              onToggleCompare={toggleCompare}
+              onInspect={setInspectedModel}
+            />
+          )}
+        </div>
       </main>
 
       <footer className="vault-wrap vault-footer">
         ModelDex assigns tiers. Benchmark scores come from Artificial Analysis via OpenRouter. · <a href="https://icons.lobehub.com/">Provider logos from LobeHub Icons</a>
+        {" · "}<a href="https://github.com/bremsstrahlung-57/ai-trading-cards">View on GitHub</a>
       </footer>
 
       <ModelInspectorModal
-        model={inspection?.model ?? null}
-        source={inspection?.source}
-        isCompared={inspection ? comparedSet.has(inspection.model.id) : false}
+        model={inspectedModel}
+        isCompared={inspectedModel ? comparedSet.has(inspectedModel.id) : false}
         onToggleCompare={toggleCompare}
-        onClose={() => setInspection(null)}
+        onClose={() => setInspectedModel(null)}
       />
 
       <CompareDeckDrawer
         models={comparedModels}
         onRemove={(id) => setCompareIds((previous) => previous.filter((item) => item !== id))}
         onClear={() => setCompareIds([])}
-        onInspect={inspect}
+        onInspect={setInspectedModel}
       />
     </div>
   );

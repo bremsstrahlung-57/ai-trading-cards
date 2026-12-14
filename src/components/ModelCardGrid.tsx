@@ -8,7 +8,7 @@ interface ModelCardGridProps {
   models: AiModelCard[];
   comparedIds: ReadonlySet<string>;
   onToggleCompare: (model: AiModelCard) => void;
-  onInspect: (model: AiModelCard, source: DOMRect) => void;
+  onInspect: (model: AiModelCard) => void;
 }
 
 export function ModelCardGrid({ models, comparedIds, onToggleCompare, onInspect }: ModelCardGridProps) {

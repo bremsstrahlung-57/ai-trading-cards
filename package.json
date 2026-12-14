@@ -13,6 +13,7 @@
     "curate": "node scripts/curate-models.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "lucide-react": "^0.511.0",
     "next": "16.5.1",
     "react": "19.3.1",

@@ -21,7 +21,6 @@ import { ModelArtwork } from "./ModelArtwork";
 
 interface ModelInspectorModalProps {
   model: AiModelCard | null;
-  source?: DOMRect;
   isCompared: boolean;
   onToggleCompare: (model: AiModelCard) => void;
   onClose: () => void;
@@ -42,7 +41,6 @@ const AA_LABELS: Array<{ key: keyof NonNullable<AiModelCard["aaBenchmarks"]>; la
 
 export function ModelInspectorModal({
   model,
-  source,
   isCompared,
   onToggleCompare,
   onClose,
@@ -57,28 +55,27 @@ export function ModelInspectorModal({
     const trigger = document.activeElement;
     dialog.showModal();
     closeRef.current?.focus({ preventScroll: true });
-    let opening: Animation | undefined;
-
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const target = dialog.getBoundingClientRect();
-      const x = source ? source.x + source.width / 2 - (target.x + target.width / 2) : 0;
-      const y = source ? source.y + source.height / 2 - (target.y + target.height / 2) : 12;
-      const scale = source ? Math.min(source.width / target.width, source.height / target.height, 1) : 0.96;
-      opening = dialog.animate(
-        [{ transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: 0.72 }, { transform: "none", opacity: 1 }],
-        { duration: source ? 440 : 280, easing: "cubic-bezier(.2, .75, .25, 1)" },
-      );
-    }
-
     return () => {
-      opening?.cancel();
       dialog.close();
       // fixed: removing the dialog can clear the browser's stored return focus.
       if (trigger instanceof HTMLElement && trigger.isConnected) {
         trigger.focus({ preventScroll: true });
       }
     };
-  }, [model, source]);
+  }, [model]);
+
+  async function closeInspector() {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.hasAttribute("data-closing")) return;
+
+    // fixed: keep the dialog modal until the closing transition finishes.
+    dialog.setAttribute("data-closing", "");
+    const transitions = dialog.getAnimations();
+    if (transitions.length) {
+      await Promise.allSettled(transitions.map((transition) => transition.finished));
+    }
+    if (dialog.open) onClose();
+  }
 
   if (!model) return null;
 
@@ -98,11 +95,11 @@ export function ModelInspectorModal({
       className="model-inspector console-ui"
       data-tier={model.tier}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) void closeInspector();
       }}
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        void closeInspector();
       }}
       aria-labelledby="inspector-title"
     >
@@ -143,7 +140,7 @@ export function ModelInspectorModal({
             <button
               ref={closeRef}
               type="button"
-              onClick={onClose}
+              onClick={closeInspector}
               aria-label="Close inspector"
               className="file-close"
             >
