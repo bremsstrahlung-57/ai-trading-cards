@@ -144,6 +144,7 @@ button { cursor: pointer; }
   border-radius: 2px;
   font-size: .875rem;
 }
+.tier-intro { grid-column: 1 / -1; max-width: 85ch; }
 .tier-guide dt { font-weight: 800; }
 .tier-guide dd { margin-top: 4px; color: var(--muted); }
 
@@ -471,9 +472,10 @@ button { cursor: pointer; }
 .file-header {
   padding: 22px 26px;
   border-bottom: 1px solid var(--rule);
-  background: var(--mast, #d2c5ff);
+  background: var(--tier-color);
   color: var(--foreground);
 }
+[data-theme="dark"] .file-header { background: color-mix(in srgb, var(--tier-color) 28%, var(--background)); }
 .file-header :is(h2, p, p span, .text-slate-400, .text-slate-300) { color: var(--foreground); }
 .file-header .console-action { border: 2px solid; clip-path: none; box-shadow: 3px 3px var(--foreground); }
 .file-header .file-close { color: var(--foreground); }

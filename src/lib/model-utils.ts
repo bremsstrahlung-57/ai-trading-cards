@@ -19,7 +19,7 @@ export const TIER_META: Record<CardTier, TierMeta> = {
     label: "Mythic",
     rankCode: "S-TIER",
     rankOrder: 7,
-    ruleSummary: "Apex frontier models with an AA Intelligence Index of 54 or higher",
+    ruleSummary: "A turning point that changed how people use AI across many fields.",
     badgeClass:
       "bg-gradient-to-r from-amber-300 via-fuchsia-300 to-cyan-300 text-slate-950 font-black shadow-[0_0_14px_rgba(251,191,36,0.45)]",
     borderGradient:
@@ -33,7 +33,7 @@ export const TIER_META: Record<CardTier, TierMeta> = {
     label: "Legendary",
     rankCode: "A-TIER",
     rankOrder: 6,
-    ruleSummary: "AA Index 35–53.9, generation-defining flagships, and selected frontier workhorses",
+    ruleSummary: "Landmark releases that set a standard for a whole category.",
     badgeClass:
       "bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold shadow-[0_0_12px_rgba(245,158,11,0.35)]",
     borderGradient: "from-amber-400/85 via-orange-400/80 to-yellow-300/80",
@@ -46,7 +46,7 @@ export const TIER_META: Record<CardTier, TierMeta> = {
     label: "Epic",
     rankCode: "B-TIER",
     rankOrder: 5,
-    ruleSummary: "AA Index 20–34.9 or Major Workhorse / Open Powerhouse",
+    ruleSummary: "Standouts for a major advance in capability, access or cost.",
     badgeClass:
       "bg-gradient-to-r from-cyan-400 to-indigo-400 text-slate-950 font-extrabold",
     borderGradient: "from-cyan-400/75 via-sky-400/70 to-indigo-500/75",
@@ -59,7 +59,7 @@ export const TIER_META: Record<CardTier, TierMeta> = {
     label: "Rare",
     rankCode: "C-TIER",
     rankOrder: 4,
-    ruleSummary: "AA Index 15 to below 20, plus selected specialist cards",
+    ruleSummary: "Notable releases with a distinctive contribution to their model family.",
     badgeClass:
       "bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 font-bold",
     borderGradient: "from-emerald-400/65 via-teal-400/55 to-slate-500/60",
@@ -69,12 +69,12 @@ export const TIER_META: Record<CardTier, TierMeta> = {
   },
   uncommon: {
     id: "uncommon", label: "Uncommon", rankCode: "D-TIER", rankOrder: 3,
-    ruleSummary: "AA Index 10 to below 15",
+    ruleSummary: "Focused improvements for a particular task or audience.",
     badgeClass: "", borderGradient: "", glowColor: "transparent", accentHex: "#8be4be", holo: false,
   },
   common: {
     id: "common", label: "Common", rankCode: "E-TIER", rankOrder: 2,
-    ruleSummary: "AA Index below 10",
+    ruleSummary: "Everyday options and smaller steps within an established line.",
     badgeClass: "", borderGradient: "", glowColor: "transparent", accentHex: "#d0d4df", holo: false,
   },
   origin: {
@@ -82,7 +82,7 @@ export const TIER_META: Record<CardTier, TierMeta> = {
     label: "Origin",
     rankCode: "GENESIS",
     rankOrder: 1,
-    ruleSummary: "2018–2023 Foundational Pioneers Starting From GPT-1",
+    ruleSummary: "Early milestones in model families and techniques, outside the rarity scale.",
     badgeClass:
       "bg-gradient-to-r from-stone-200 via-amber-200 to-amber-400 text-stone-950 font-extrabold",
     borderGradient: "from-amber-200/70 via-stone-400/65 to-amber-700/75",

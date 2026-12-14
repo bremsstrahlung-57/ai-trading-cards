@@ -2,6 +2,9 @@
   "name": "ai-cards",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
+  "description": "Browse and compare AI models as trading cards.",
+  "repository": "github:bremsstrahlung-57/ai-trading-cards",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

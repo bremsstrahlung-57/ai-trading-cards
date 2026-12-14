@@ -70,7 +70,7 @@ export function ModelTradingCard({ model, isCompared, onToggleCompare, onInspect
           <div><dt>AA Index</dt><dd>{model.abilityScore?.toFixed(1) ?? "—"}</dd></div>
           <div><dt>Context</dt><dd>{formatContextWindow(model.contextLength)}</dd></div>
         </dl>
-        <p className="card-description">{model.description}</p>
+        <p className="card-description">{model.tierReason}</p>
         <div className="card-footer">
           <ul aria-label="Model capabilities" className="card-features">
             {features.filter(({ supported }) => supported).map(({ label, Icon }) => (

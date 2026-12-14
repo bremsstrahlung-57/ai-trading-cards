@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
+import { description, indexable, siteUrl, title } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  icons: { icon: "/modeldex.png" },
-  title: "ModelDex — AI Model Trading Cards (GPT-1 to 2026 Frontier)",
-  description:
-    "Interactive collectible trading card vault of iconic AI models from GPT-1 (2018) to late-2026 frontier releases. Compare Artificial Analysis scores, context windows, parameters, modalities, and card tiers.",
+  metadataBase: siteUrl,
+  title,
+  description,
+  applicationName: "ModelDex",
+  icons: { icon: "/modeldex.png", apple: "/modeldex.png" },
+  alternates: { canonical: "/" },
+  robots: { index: indexable, follow: indexable },
+  openGraph: { title, description, siteName: "ModelDex", type: "website", url: "/" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({

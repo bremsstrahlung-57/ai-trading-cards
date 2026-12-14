@@ -114,7 +114,7 @@ export function ModelInspectorModal({
               <span className="font-mono text-sm font-bold text-slate-400">
                 CARD #{model.cardNumber}
               </span>
-              <span className="console-tier" title={model.tierReason}>
+              <span className="console-tier">
                 {tierMeta.label}
               </span>
             </div>
@@ -241,6 +241,10 @@ export function ModelInspectorModal({
           <div className="file-analysis">
             <div className="file-section">
               <p className="text-base leading-relaxed text-slate-200">{model.description}</p>
+              <details className="mt-3 text-sm">
+                <summary className="cursor-pointer font-bold">Why {tierMeta.label}?</summary>
+                <p className="mt-1 text-slate-300">{model.tierReason}</p>
+              </details>
               <div className="flex flex-wrap gap-x-5">
                 {model.source === "openrouter" && (
                   <a className="model-source" href={`https://openrouter.ai/${model.id}`} target="_blank" rel="noreferrer">

@@ -95,8 +95,5 @@ export function artificialAnalysisLink(id: string) {
   if (page) {
     return { href: `https://artificialanalysis.ai/models/${page}`, label: "View on Artificial Analysis" };
   }
-  if (id === "google/gemini-nano-banana-2.1") {
-    return { href: "https://artificialanalysis.ai/image/leaderboard/text-to-image", label: "Artificial Analysis image leaderboard" };
-  }
   return { href: "https://artificialanalysis.ai/models", label: "Artificial Analysis model directory" };
 }

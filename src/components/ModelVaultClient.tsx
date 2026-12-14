@@ -105,6 +105,7 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
           m.providerLabel,
           m.parameters,
           m.description,
+          m.tierReason,
           ...m.highlights,
         ]
           .join(" ")
@@ -279,6 +280,10 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
 
         {showTierGuide && (
           <dl className="tier-guide">
+            <div className="tier-intro">
+              <dt>How we choose tiers</dt>
+              <dd>We weigh how widely a model influenced everyday use, what it made accessible and how it performed for its time. A higher AA Index or power rating alone does not earn a rarer card.</dd>
+            </div>
             {TIER_ORDER.map((tier) => (
               <div key={tier}>
                 <dt>{TIER_META[tier].label}</dt>
@@ -371,7 +376,7 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
       </main>
 
       <footer className="vault-wrap vault-footer">
-        ModelDex tiers use the saved OpenRouter catalog and its Artificial Analysis scores. · <a href="https://icons.lobehub.com/">Provider logos from LobeHub Icons</a>
+        ModelDex assigns tiers. Benchmark scores come from Artificial Analysis via OpenRouter. · <a href="https://icons.lobehub.com/">Provider logos from LobeHub Icons</a>
       </footer>
 
       <ModelInspectorModal
