@@ -1,6 +1,17 @@
 # Contributing to ModelDex
 
-Follow the [local setup](README.md#run-locally), then create a branch for your change. Keep each pull request focused and describe what a visitor can do differently.
+## Run locally
+
+Use Node.js 22 or 24 and npm. The collection ships with the repository, so local development needs no API keys.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). Use `npm run lint` to check the code and `npm run build` followed by `npm start` to preview a production build.
+
+Create a branch for your change. Keep each pull request focused and describe what a visitor can do differently.
 
 ## Add or correct a model
 

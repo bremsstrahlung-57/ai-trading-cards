@@ -225,11 +225,16 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
           <svg className="vault-orbit" viewBox="-240 -166 480 332" aria-hidden="true">
             <g transform="rotate(-21)">
               <g fill="none" stroke="currentColor" strokeWidth="1.25">
-                {Array.from({ length: 72 }, (_, i) => (
-                  <ellipse key={i} cx={124 * Math.cos(i * Math.PI / 36)}
-                    cy={68 * Math.sin(i * Math.PI / 36)} rx="65" ry="58"
-                    transform={`rotate(${i * 5} ${124 * Math.cos(i * Math.PI / 36)} ${68 * Math.sin(i * Math.PI / 36)})`} />
-                ))}
+                {Array.from({ length: 72 }, (_, i) => {
+                  const angle = i * Math.PI / 36;
+                  // fixed: server and browser trig results can differ in the last decimal places.
+                  const cx = Number((124 * Math.cos(angle)).toFixed(3));
+                  const cy = Number((68 * Math.sin(angle)).toFixed(3));
+                  return (
+                    <ellipse key={i} cx={cx} cy={cy} rx="65" ry="58"
+                      transform={`rotate(${i * 5} ${cx} ${cy})`} />
+                  );
+                })}
               </g>
               <ellipse rx="228" ry="48" fill="none" stroke="#fa3485" strokeWidth="3" />
               <circle cx="228" r="10" fill="var(--acid)" stroke="currentColor" strokeWidth="3" />

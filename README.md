@@ -2,24 +2,7 @@
 
 Browse AI models as trading cards, follow releases on a timeline and compare up to three models side by side. The collection includes 93 cards across seven tiers.
 
-## Run locally
-
-Use Node.js 22 or 24 and npm. The collection ships with the repository, so local development needs no API keys.
-
-```sh
-npm ci
-npm run dev
-```
-
-Open [localhost:3000](http://localhost:3000). Use `npm run lint` to check the code and `npm run build` followed by `npm start` to preview a production build.
-
-## Publish the site
-
-Deploy the repository root as a Next.js app on Vercel or another Node.js host. Use `npm ci` to install, `npm run build` to build and `npm start` to serve on a Node.js host.
-
-Set `SITE_URL` **before building** to the public origin, including `https://` and no path. On Vercel, the production hostname is the default. Set `SITE_URL` to use a custom domain. Rebuild when the domain changes.
-
-Development, Vercel previews and builds without a public origin request no indexing. For previews on other hosts, leave `SITE_URL` unset. Check the published homepage, `/robots.txt`, `/sitemap.xml` and `/opengraph-image` after deployment. Only the homepage has a public URL. Filters, comparisons and model details run on that page.
+<img src="docs/modeldex.png" alt="ModelDex homepage with tier filters and trading cards for GPT-4, Claude Fable 5.2 and Claude Opus 5.5" width="640" />
 
 ## Understanding the cards
 
