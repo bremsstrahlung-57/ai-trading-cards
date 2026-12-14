@@ -18,7 +18,7 @@ export const TIER_META: Record<CardTier, TierMeta> = {
     id: "mythic",
     label: "Mythic",
     rankCode: "S-TIER",
-    rankOrder: 5,
+    rankOrder: 7,
     ruleSummary: "Apex frontier models with an AA Intelligence Index of 54 or higher",
     badgeClass:
       "bg-gradient-to-r from-amber-300 via-fuchsia-300 to-cyan-300 text-slate-950 font-black shadow-[0_0_14px_rgba(251,191,36,0.45)]",
@@ -32,7 +32,7 @@ export const TIER_META: Record<CardTier, TierMeta> = {
     id: "legendary",
     label: "Legendary",
     rankCode: "A-TIER",
-    rankOrder: 4,
+    rankOrder: 6,
     ruleSummary: "AA Index 35–53.9, generation-defining flagships, and selected frontier workhorses",
     badgeClass:
       "bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold shadow-[0_0_12px_rgba(245,158,11,0.35)]",
@@ -45,7 +45,7 @@ export const TIER_META: Record<CardTier, TierMeta> = {
     id: "epic",
     label: "Epic",
     rankCode: "B-TIER",
-    rankOrder: 3,
+    rankOrder: 5,
     ruleSummary: "AA Index 20–34.9 or Major Workhorse / Open Powerhouse",
     badgeClass:
       "bg-gradient-to-r from-cyan-400 to-indigo-400 text-slate-950 font-extrabold",
@@ -58,14 +58,24 @@ export const TIER_META: Record<CardTier, TierMeta> = {
     id: "rare",
     label: "Rare",
     rankCode: "C-TIER",
-    rankOrder: 2,
-    ruleSummary: "AA Index < 20 · Fast, Compact, or Specialized",
+    rankOrder: 4,
+    ruleSummary: "AA Index 15 to below 20, plus selected specialist cards",
     badgeClass:
       "bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 font-bold",
     borderGradient: "from-emerald-400/65 via-teal-400/55 to-slate-500/60",
     glowColor: "rgba(52, 211, 153, 0.16)",
     accentHex: "#34d399",
     holo: false,
+  },
+  uncommon: {
+    id: "uncommon", label: "Uncommon", rankCode: "D-TIER", rankOrder: 3,
+    ruleSummary: "AA Index 10 to below 15",
+    badgeClass: "", borderGradient: "", glowColor: "transparent", accentHex: "#8be4be", holo: false,
+  },
+  common: {
+    id: "common", label: "Common", rankCode: "E-TIER", rankOrder: 2,
+    ruleSummary: "AA Index below 10",
+    badgeClass: "", borderGradient: "", glowColor: "transparent", accentHex: "#d0d4df", holo: false,
   },
   origin: {
     id: "origin",
@@ -182,6 +192,9 @@ export const PROVIDER_THEMES: Record<ProviderId, ProviderTheme> = {
     accent: "#38bdf8",
     bgTint: "from-sky-500/20 via-teal-500/10 to-slate-900/90",
   },
+  liquid: { id: "liquid", label: "Liquid AI", short: "LQ", accent: "#bb66ef", bgTint: "" },
+  upstage: { id: "upstage", label: "Upstage", short: "UP", accent: "#5985ff", bgTint: "" },
+  stepfun: { id: "stepfun", label: "StepFun", short: "SF", accent: "#eb6581", bgTint: "" },
   amazon: {
     id: "amazon",
     label: "Amazon",

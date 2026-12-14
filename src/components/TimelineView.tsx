@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { ProviderLogo } from "./ModelArtwork";
 import { ArrowUpRight, Check, Plus } from "lucide-react";
 import type { AiModelCard } from "@/types/model";
 import { TIER_META, formatContextWindow, formatParametersShort, getModalityBadges } from "@/lib/model-utils";
@@ -19,9 +19,8 @@ const releaseDateFormat = new Intl.DateTimeFormat("en-US", {
 });
 
 export function TimelineView({ models, comparedIds, onToggleCompare, onInspect }: TimelineViewProps) {
-  const chronological = [...models].sort((a, b) => a.releaseDate.localeCompare(b.releaseDate));
   const byYear = new Map<number, AiModelCard[]>();
-  for (const model of chronological) {
+  for (const model of models) {
     const entries = byYear.get(model.year) ?? [];
     entries.push(model);
     byYear.set(model.year, entries);
@@ -46,7 +45,7 @@ export function TimelineView({ models, comparedIds, onToggleCompare, onInspect }
                   </div>
                   <div className="timeline-entry">
                     <div className="timeline-entry-title">
-                      <Image src={`/logos/${model.provider}.png`} alt="" width={36} height={36} unoptimized />
+                      <ProviderLogo model={model} size={36} />
                       <div>
                         <p>#{model.cardNumber} · {model.providerLabel}</p>
                         <h4>

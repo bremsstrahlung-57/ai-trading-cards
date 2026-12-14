@@ -33,20 +33,20 @@ export function CompareDeckDrawer({
   const bestPwr = Math.max(...models.map((m) => m.powerRating));
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-[#090d18]/95 shadow-[0_-18px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl">
+    <div className="console-ui compare-dock">
       <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
         {/* Tray bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="deck-toolbar">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-400/15 px-2.5 py-1 text-xs font-bold text-cyan-200 border border-cyan-400/30">
+            <span className="deck-count">
               <ArrowLeftRight className="h-3.5 w-3.5" />
-              Compare Deck ({models.length}/3)
+              Deck {models.length}/3
             </span>
 
             {models.map((m) => (
               <div
                 key={m.id}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-xs text-slate-100"
+                className="deck-model"
               >
                 <ProviderCrest provider={m.provider} size={14} />
                 <button
@@ -72,7 +72,7 @@ export function CompareDeckDrawer({
             <button
               type="button"
               onClick={onClear}
-              className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-white/10"
+              className="inline-flex items-center gap-1 border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-white/10"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Clear
@@ -80,16 +80,16 @@ export function CompareDeckDrawer({
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-indigo-400 px-3.5 py-1.5 text-xs font-bold text-slate-950 shadow-sm hover:brightness-110"
+              className="console-action" aria-expanded={expanded}
             >
               {expanded ? (
                 <>
-                  <span>Hide Matrix</span>
+                  <span>Collapse</span>
                   <ChevronDown className="h-4 w-4" />
                 </>
               ) : (
                 <>
-                  <span>Compare Side-by-Side</span>
+                  <span>Compare</span>
                   <ChevronUp className="h-4 w-4" />
                 </>
               )}
@@ -99,11 +99,11 @@ export function CompareDeckDrawer({
 
         {/* Expanded Comparison Table */}
         {expanded && (
-          <div className="mt-4 overflow-x-auto rounded-2xl border border-white/10 bg-slate-950/75">
-            <table className="w-full min-w-[600px] border-collapse text-left text-xs">
+          <div className="deck-scroll">
+            <table aria-label="Model comparison" className="text-left">
               <thead>
                 <tr className="border-b border-white/10 text-slate-400">
-                  <th className="p-3 font-semibold uppercase tracking-wider">Attribute</th>
+                  <th className="p-3 font-semibold uppercase tracking-wider">Model</th>
                   {models.map((m) => (
                     <th key={m.id} className="p-3">
                       <div className="flex items-center gap-2">
@@ -116,12 +116,12 @@ export function CompareDeckDrawer({
               </thead>
               <tbody className="divide-y divide-white/5">
                 <tr>
-                  <td className="p-3 font-medium text-slate-400">Card Tier</td>
+                  <th scope="row">Card Tier</th>
                   {models.map((m) => {
                     const t = TIER_META[m.tier];
                     return (
                       <td key={m.id} className="p-3">
-                        <span className={`rounded-full px-2 py-0.5 font-mono text-[10px] ${t.badgeClass}`}>
+                        <span className="console-tier" data-tier={m.tier}>
                           {t.rankCode} · {t.label.toUpperCase()}
                         </span>
                       </td>
@@ -129,13 +129,13 @@ export function CompareDeckDrawer({
                   })}
                 </tr>
                 <tr>
-                  <td className="p-3 font-medium text-slate-400">Ability Score (AA Index)</td>
+                  <th scope="row">Ability (AA)</th>
                   {models.map((m) => (
                     <td
                       key={m.id}
                       className={`p-3 font-mono font-bold ${
                         m.abilityScore != null && m.abilityScore === bestAA
-                          ? "text-amber-300"
+                          ? "deck-best"
                           : "text-white"
                       }`}
                     >
@@ -144,25 +144,26 @@ export function CompareDeckDrawer({
                   ))}
                 </tr>
                 <tr>
-                  <td className="p-3 font-medium text-slate-400">Power Rating</td>
+                  <th scope="row">Power Rating</th>
                   {models.map((m) => (
                     <td
                       key={m.id}
                       className={`p-3 font-mono font-bold ${
-                        m.powerRating === bestPwr ? "text-amber-300" : "text-slate-200"
+                        m.powerRating === bestPwr ? "deck-best" : "text-slate-200"
                       }`}
                     >
                       {m.powerRating} / 100
+                      <div className="score-track"><div style={{ width: `${m.powerRating}%` }} /></div>
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="p-3 font-medium text-slate-400">Context Window</td>
+                  <th scope="row">Context Window</th>
                   {models.map((m) => (
                     <td
                       key={m.id}
                       className={`p-3 font-mono font-bold ${
-                        m.contextLength === bestCtx ? "text-cyan-300" : "text-slate-200"
+                        m.contextLength === bestCtx ? "deck-best" : "text-slate-200"
                       }`}
                     >
                       {formatContextWindow(m.contextLength)} ({m.contextLength.toLocaleString()})
@@ -170,7 +171,7 @@ export function CompareDeckDrawer({
                   ))}
                 </tr>
                 <tr>
-                  <td className="p-3 font-medium text-slate-400">Parameters</td>
+                  <th scope="row">Parameters</th>
                   {models.map((m) => (
                     <td key={m.id} className="p-3 font-mono text-slate-200">
                       {m.parameters}
@@ -178,7 +179,7 @@ export function CompareDeckDrawer({
                   ))}
                 </tr>
                 <tr>
-                  <td className="p-3 font-medium text-slate-400">Modalities</td>
+                  <th scope="row">Modalities</th>
                   {models.map((m) => (
                     <td key={m.id} className="p-3 text-slate-200">
                       {getModalityBadges(m).join(" · ")}
@@ -186,7 +187,7 @@ export function CompareDeckDrawer({
                   ))}
                 </tr>
                 <tr>
-                  <td className="p-3 font-medium text-slate-400">Reasoning / Weights</td>
+                  <th scope="row">Reasoning / Weights</th>
                   {models.map((m) => (
                     <td key={m.id} className="p-3 text-slate-300">
                       {m.isReasoning ? "Reasoning" : "Standard"} ·{" "}
@@ -195,7 +196,7 @@ export function CompareDeckDrawer({
                   ))}
                 </tr>
                 <tr>
-                  <td className="p-3 font-medium text-slate-400">API Price (/1M In·Out)</td>
+                  <th scope="row">API / 1M (in · out)</th>
                   {models.map((m) => (
                     <td key={m.id} className="p-3 font-mono text-emerald-300">
                       {formatPriceCompact(m.pricingPerMillion)}

@@ -1,22 +1,31 @@
+import { PROVIDER_THEMES } from "@/lib/model-utils";
 import Image from "next/image";
 import type { AiModelCard } from "@/types/model";
 
+export function ProviderLogo({ model, size }: { model: AiModelCard; size: number }) {
+  if (["stepfun", "liquid", "upstage"].includes(model.provider)) {
+    return <span className="lab-mark" style={{ fontSize: size / 2 }} aria-hidden="true">{PROVIDER_THEMES[model.provider].short}</span>;
+  }
+  return <Image src={`/logos/${model.provider}.png`} alt={model.providerLabel} width={size} height={size} unoptimized />;
+}
+
 export function ModelArtwork({ model }: { model: AiModelCard }) {
+  const phase = Number(model.cardNumber) % 5;
   return (
-    <span className="card-portrait" data-provider={model.provider}>
-      <span className="card-portrait-logo">
-        <Image
-          src={`/logos/${model.provider}.png`}
-          alt={`${model.providerLabel} logo`}
-          width={104}
-          height={104}
-          unoptimized
-        />
-      </span>
-      <span className="card-portrait-meta">
-        <span>{model.year}{model.isOpenWeight && " · Open weight"}</span>
-        <span>{model.powerRating} PWR</span>
-      </span>
-    </span>
+    <div className="card-portrait">
+      <svg viewBox="-200 -110 400 220" aria-hidden="true">
+        <g transform={`rotate(${phase * 9 - 18})`} fill="none" stroke="currentColor" strokeWidth=".85">
+          {Array.from({ length: 44 }, (_, i) => (
+            <ellipse key={i} rx={172 - i * 2.2} ry={32 + i * 1.45}
+              transform={`rotate(${(i - 22) * (phase + 2) * .34})`} />
+          ))}
+        </g>
+        <g fill="currentColor">
+          <path d="M-143 -89 Q-142 -66 -125 -65 Q-142 -63 -143 -41 Q-145 -63 -161 -65 Q-145 -66 -143 -89Z" />
+          <path d="M139 27 Q140 59 165 60 Q140 61 139 93 Q137 61 113 60 Q137 59 139 27Z" />
+        </g>
+      </svg>
+      <span className="card-portrait-logo"><ProviderLogo model={model} size={76} /></span>
+    </div>
   );
 }

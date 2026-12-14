@@ -2,22 +2,19 @@
 
 import { useLayoutEffect, useRef } from "react";
 import {
-  Award,
   Check,
   Cpu,
   ExternalLink,
   Layers,
   Plus,
-  Sparkles,
+  ChartNoAxesColumn,
   X,
 } from "lucide-react";
 import type { AiModelCard } from "@/types/model";
+import { artificialAnalysisLink } from "@/lib/artificial-analysis";
 import {
-  ERA_META,
   TIER_META,
-  formatContextWindow,
   formatPriceCompact,
-  getModalityBadges,
 } from "@/lib/model-utils";
 import { ProviderCrest } from "./ProviderCrest";
 import { ModelArtwork } from "./ModelArtwork";
@@ -31,7 +28,6 @@ interface ModelInspectorModalProps {
 }
 
 const AA_LABELS: Array<{ key: keyof NonNullable<AiModelCard["aaBenchmarks"]>; label: string }> = [
-  { key: "intelligence", label: "Intelligence Index" },
   { key: "engineering", label: "Engineering" },
   { key: "strategy", label: "Strategy & Ops" },
   { key: "finance", label: "Finance & Accounting" },
@@ -87,8 +83,7 @@ export function ModelInspectorModal({
   if (!model) return null;
 
   const tierMeta = TIER_META[model.tier];
-  const eraMeta = ERA_META[model.era];
-  const modalities = getModalityBadges(model);
+  const analysis = artificialAnalysisLink(model.id);
   const aaEntries = model.aaBenchmarks
     ? AA_LABELS.filter(({ key }) => model.aaBenchmarks?.[key] != null).map(({ key, label }) => ({
         key,
@@ -100,7 +95,7 @@ export function ModelInspectorModal({
   return (
     <dialog
       ref={dialogRef}
-      className="model-inspector"
+      className="model-inspector console-ui"
       data-tier={model.tier}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
@@ -111,19 +106,16 @@ export function ModelInspectorModal({
       }}
       aria-labelledby="inspector-title"
     >
-      <div className="model-inspector-body p-5 sm:p-7">
+      <div className="model-inspector-body">
         {/* Header */}
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
+        <div className="file-header">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs font-bold text-slate-400">
+              <span className="font-mono text-sm font-bold text-slate-400">
                 CARD #{model.cardNumber}
               </span>
-              <span className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] ${tierMeta.badgeClass}`}>
-                {tierMeta.rankCode} · {tierMeta.label.toUpperCase()}
-              </span>
-              <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-                {eraMeta.label} ({eraMeta.years})
+              <span className="console-tier" title={model.tierReason}>
+                {tierMeta.label}
               </span>
             </div>
 
@@ -135,8 +127,7 @@ export function ModelInspectorModal({
             </div>
 
             <p className="text-sm text-slate-400">
-              {model.providerLabel} · Released <span className="font-mono text-slate-200">{model.releaseDate}</span> ·{" "}
-              <span className="font-mono text-slate-300">{model.id}</span>
+              {model.providerLabel} · <time className="whitespace-nowrap font-mono text-slate-200">{model.releaseDate}</time>
             </p>
           </div>
 
@@ -144,21 +135,17 @@ export function ModelInspectorModal({
             <button
               type="button"
               onClick={() => onToggleCompare(model)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
-                isCompared
-                  ? "border-cyan-400/60 bg-cyan-400/20 text-cyan-100"
-                  : "border-white/15 bg-white/5 text-slate-200 hover:bg-white/10"
-              }`}
+              className="console-action" aria-pressed={isCompared}
             >
               {isCompared ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-              {isCompared ? "In Compare Deck" : "Add to Compare"}
+              {isCompared ? "Remove from deck" : "Add to deck"}
             </button>
             <button
               ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label="Close inspector"
-              className="rounded-xl border border-white/10 bg-white/5 p-2 text-slate-300 hover:bg-white/10 hover:text-white"
+              className="file-close"
             >
               <X className="h-5 w-5" />
             </button>
@@ -166,48 +153,52 @@ export function ModelInspectorModal({
         </div>
 
         {/* Two-column body */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-12">
+        <div className="file-layout">
           {/* Left column: Artwork + Core Specs */}
-          <div className="space-y-4 lg:col-span-5">
+          <div className="file-specs">
             <ModelArtwork model={model} />
+            <dl className="file-scores">
+              <div><dt>Power / 100</dt><dd>{model.powerRating}</dd></div>
+              <div><dt>AA Index</dt><dd>{model.abilityScore?.toFixed(1) ?? "—"}</dd></div>
+            </dl>
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
+            <div className="file-section space-y-3">
+              <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-300">
                 <Cpu className="h-4 w-4 text-cyan-300" />
-                <span>Card Specifications</span>
+                <span>Specifications</span>
               </div>
 
               <dl className="grid grid-cols-2 gap-3 text-sm">
                 <div>
-                  <dt className="text-[11px] uppercase tracking-wider text-slate-500">Parameters</dt>
+                  <dt className="text-sm text-slate-400">Parameters</dt>
                   <dd className="mt-0.5 font-mono font-bold text-white">{model.parameters}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] uppercase tracking-wider text-slate-500">Architecture</dt>
+                  <dt className="text-sm text-slate-400">Architecture</dt>
                   <dd className="mt-0.5 font-mono font-bold text-slate-200">{model.architectureType}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] uppercase tracking-wider text-slate-500">Context Window</dt>
+                  <dt className="text-sm text-slate-400">Context Window</dt>
                   <dd className="mt-0.5 font-mono font-bold text-cyan-200">
-                    {model.contextLength.toLocaleString()} ({formatContextWindow(model.contextLength)})
+                    {model.contextLength.toLocaleString()}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] uppercase tracking-wider text-slate-500">Max Output</dt>
+                  <dt className="text-sm text-slate-400">Max Output</dt>
                   <dd className="mt-0.5 font-mono font-bold text-slate-200">
                     {model.maxOutputTokens
-                      ? `${model.maxOutputTokens.toLocaleString()} (${formatContextWindow(model.maxOutputTokens)})`
+                      ? model.maxOutputTokens.toLocaleString()
                       : "—"}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] uppercase tracking-wider text-slate-500">API Pricing (/1M)</dt>
+                  <dt className="text-sm text-slate-400">API / 1M in · out</dt>
                   <dd className="mt-0.5 font-mono font-bold text-emerald-300">
                     {formatPriceCompact(model.pricingPerMillion)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] uppercase tracking-wider text-slate-500">Weights</dt>
+                  <dt className="text-sm text-slate-400">Weights</dt>
                   <dd className="mt-0.5 font-semibold text-slate-200">
                     {model.isOpenWeight ? "Open-Weight" : "Proprietary"}
                   </dd>
@@ -219,70 +210,56 @@ export function ModelInspectorModal({
                   href={`https://huggingface.co/${model.huggingFaceId}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 font-mono text-xs text-emerald-200 hover:bg-emerald-400/20"
+                  className="inline-flex items-center gap-1.5 border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 font-mono text-sm text-emerald-200 hover:bg-emerald-400/20"
                 >
-                  <span>HF: {model.huggingFaceId}</span>
+                  <span>View on Hugging Face</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
             </div>
 
             {/* Modalities */}
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
+            <div className="file-section">
+              <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-300">
                 <Layers className="h-4 w-4 text-violet-300" />
-                <span>Multimodal Capabilities</span>
+                <span>Capabilities</span>
               </div>
               <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {modalities.map((m) => (
-                  <span
-                    key={m}
-                    className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-slate-200"
-                  >
-                    {m}
-                  </span>
-                ))}
                 {model.isReasoning && (
-                  <span className="rounded-lg border border-violet-400/30 bg-violet-500/15 px-2.5 py-1 text-xs font-medium text-violet-200">
-                    Chain-of-Thought Reasoning
+                  <span className="border border-violet-400/30 bg-violet-500/15 px-2.5 py-1 text-sm font-medium text-violet-200">
+                    Reasoning
                   </span>
                 )}
               </div>
-              <p className="mt-2.5 font-mono text-[11px] text-slate-400">
+              <p className="mt-2.5 font-mono text-sm text-slate-400">
                 Input: {model.inputModalities.join(" + ")} → Output: {model.outputModalities.join(" + ")}
               </p>
             </div>
           </div>
 
-          {/* Right column: Lore, Tier Reason, Benchmarks */}
-          <div className="space-y-5 lg:col-span-7">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-              <p className="text-sm leading-relaxed text-slate-200">{model.description}</p>
-              {model.highlights.length > 0 && (
-                <ul aria-label="Model highlights" className="mt-3 flex flex-wrap gap-2">
-                  {model.highlights.map((highlight) => (
-                    <li key={highlight} className="rounded-md bg-white/10 px-2 py-1 text-xs text-slate-200">
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <div className="mt-3 flex items-center gap-2 rounded-xl border border-amber-400/20 bg-amber-400/5 px-3 py-2 text-xs text-amber-200">
-                <Award className="h-4 w-4 shrink-0 text-amber-300" />
-                <span>{model.tierReason}</span>
+          {/* Description and benchmarks */}
+          <div className="file-analysis">
+            <div className="file-section">
+              <p className="text-base leading-relaxed text-slate-200">{model.description}</p>
+              <div className="flex flex-wrap gap-x-5">
+                {model.source === "openrouter" && (
+                  <a className="model-source" href={`https://openrouter.ai/${model.id}`} target="_blank" rel="noreferrer">
+                    View on OpenRouter <ExternalLink size={14} />
+                  </a>
+                )}
+                <a className="model-source" href={analysis.href} target="_blank" rel="noreferrer">
+                  {analysis.label} <ExternalLink size={14} />
+                </a>
               </div>
             </div>
 
             {/* Artificial Analysis Sub-Benchmarks */}
-            <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+            <div className="file-section">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
-                  <Sparkles className="h-4 w-4 text-amber-300" />
+                <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-300">
+                  <ChartNoAxesColumn className="h-4 w-4 text-amber-300" />
                   <span>Artificial Analysis Benchmarks</span>
                 </div>
-                <span className="font-mono text-xs text-slate-400">
-                  Power Rating: <strong className="text-white">{model.powerRating}/100</strong>
-                </span>
               </div>
 
               {aaEntries.length > 0 ? (
@@ -291,17 +268,12 @@ export function ModelInspectorModal({
                     const pct = Math.min(100, Math.round((item.value / 75) * 100));
                     return (
                       <div key={item.key}>
-                        <div className="flex justify-between text-xs">
+                        <div className="benchmark-row">
                           <span className="text-slate-300">{item.label}</span>
                           <span className="font-mono font-bold text-white">{item.value.toFixed(1)}</span>
                         </div>
-                        <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                        <div className="score-track">
                           <div
-                            className={`h-full rounded-full ${
-                              item.key === "intelligence"
-                                ? "bg-gradient-to-r from-amber-300 via-fuchsia-400 to-cyan-300"
-                                : "bg-cyan-400/80"
-                            }`}
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -310,38 +282,38 @@ export function ModelInspectorModal({
                   })}
                 </div>
               ) : (
-                <p className="mt-3 text-xs text-slate-400">
+                <p className="mt-3 text-sm text-slate-400">
                   {model.source === "historical"
                     ? "Historical milestone released prior to Artificial Analysis Intelligence Index v4."
-                    : "No Artificial Analysis Intelligence Index recorded in this OpenRouter snapshot."}
+                    : "No additional benchmark scores in this snapshot."}
                 </p>
               )}
             </div>
 
             {/* Design Arena Rankings */}
             {model.designArenaTop.length > 0 && (
-              <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+              <div className="file-section">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-300">
                   Top Design Arena Rankings
                 </h3>
-                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {model.designArenaTop.map((d) => (
                     <div
                       key={d.category}
-                      className="rounded-xl border border-white/10 bg-slate-950/60 px-3 py-2"
+                      className="border border-white/10 bg-slate-950/60 px-3 py-2"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                        <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">
                           {d.category}
                         </span>
-                        <span className="rounded bg-amber-400/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-amber-200">
+                        <span className="bg-amber-400/20 px-1.5 py-0.5 font-mono text-base font-bold text-amber-200">
                           #{d.rank}
                         </span>
                       </div>
-                      <div className="mt-1 font-mono text-sm font-bold text-white">
+                      <div className="mt-1 font-mono text-lg font-bold text-white">
                         {d.elo} ELO
                       </div>
-                      <div className="font-mono text-[10px] text-slate-400">
+                      <div className="font-mono text-xs text-slate-400">
                         {d.winRate}% win rate
                       </div>
                     </div>

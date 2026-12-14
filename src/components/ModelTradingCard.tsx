@@ -3,7 +3,7 @@
 import type { PointerEvent } from "react";
 import { Brain, Check, Eye, FileText, Film, Image as ImageIcon, Mic, Plus } from "lucide-react";
 import type { AiModelCard } from "@/types/model";
-import { TIER_META, formatContextWindow, formatParametersShort, formatPriceCompact } from "@/lib/model-utils";
+import { TIER_META, formatContextWindow } from "@/lib/model-utils";
 import { ModelArtwork } from "./ModelArtwork";
 
 interface ModelTradingCardProps {
@@ -19,11 +19,13 @@ function tiltCard(event: PointerEvent<HTMLDivElement>) {
   const bounds = slot.getBoundingClientRect();
   const x = (event.clientX - bounds.left) / bounds.width;
   const y = (event.clientY - bounds.top) / bounds.height;
+  slot.style.setProperty("--shine", `${x * 100}%`);
   slot.style.setProperty("--tilt-x", `${(0.5 - y) * 15}deg`);
   slot.style.setProperty("--tilt-y", `${(x - 0.5) * 17}deg`);
 }
 
 function resetTilt(event: PointerEvent<HTMLDivElement>) {
+  event.currentTarget.style.removeProperty("--shine");
   event.currentTarget.style.removeProperty("--tilt-x");
   event.currentTarget.style.removeProperty("--tilt-y");
 }
@@ -57,48 +59,23 @@ export function ModelTradingCard({ model, isCompared, onToggleCompare, onInspect
           <span className="card-number">#{model.cardNumber}</span>
         </div>
 
-        <div className="card-portrait-frame">
-          <ModelArtwork model={model} />
-        </div>
-
-        <div className="card-title">
-          <div>
-            <h3 title={model.name}>{model.name}</h3>
-            <p title={`${model.releaseDate} · ${model.architectureType}`}>
-              {model.releaseDate} · {model.architectureType}
-            </p>
-          </div>
+        <h3 className="card-name">{model.name}</h3>
+        <ModelArtwork model={model} />
+        <div className="card-edition">
           <span className="card-tier" title={tier.ruleSummary}>{tier.label}</span>
+          <span>{model.year}{model.isOpenWeight && " · Open weight"}</span>
         </div>
-
-        <p className="card-description">{model.description}</p>
-
         <dl className="card-stats">
-          <div>
-            <dt>AA Index</dt>
-            <dd>{model.abilityScore?.toFixed(1) ?? "—"}</dd>
-          </div>
-          <div>
-            <dt>Context</dt>
-            <dd title={model.maxOutputTokens ? `${formatContextWindow(model.maxOutputTokens)} output tokens` : undefined}>
-              {formatContextWindow(model.contextLength)}
-            </dd>
-          </div>
-          <div>
-            <dt>Parameters</dt>
-            <dd title={model.parameters}>{formatParametersShort(model.parameters)}</dd>
-          </div>
-          <div>
-            <dt>$/1M in · out</dt>
-            <dd title={formatPriceCompact(model.pricingPerMillion)}>{formatPriceCompact(model.pricingPerMillion)}</dd>
-          </div>
+          <div><dt>Power</dt><dd>{model.powerRating}</dd></div>
+          <div><dt>AA Index</dt><dd>{model.abilityScore?.toFixed(1) ?? "—"}</dd></div>
+          <div><dt>Context</dt><dd>{formatContextWindow(model.contextLength)}</dd></div>
         </dl>
-
+        <p className="card-description">{model.description}</p>
         <div className="card-footer">
           <ul aria-label="Model capabilities" className="card-features">
             {features.filter(({ supported }) => supported).map(({ label, Icon }) => (
               <li key={label} title={label}>
-                <Icon size={14} aria-hidden="true" />
+                <Icon size={17} aria-hidden="true" />
                 <span className="sr-only">{label}</span>
               </li>
             ))}

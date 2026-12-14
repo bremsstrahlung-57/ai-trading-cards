@@ -1,13 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import {
   Clock,
+  Moon,
+  Sun,
   Info,
   LayoutGrid,
   RotateCcw,
   Search,
-  Layers2,
+  ArrowDown,
 } from "lucide-react";
 import type { AiModelCard, CardTier, ProviderId } from "@/types/model";
 import { PROVIDER_THEMES, TIER_META } from "@/lib/model-utils";
@@ -37,7 +40,7 @@ type ModalityFilter =
   | "imggen"
   | "reasoning";
 
-const TIER_ORDER: CardTier[] = ["mythic", "legendary", "epic", "rare", "origin"];
+const TIER_ORDER: CardTier[] = ["mythic", "legendary", "epic", "rare", "uncommon", "common", "origin"];
 
 export function ModelVaultClient({ models }: ModelVaultClientProps) {
   const [search, setSearch] = useState("");
@@ -46,7 +49,9 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
   const [modalityFilter, setModalityFilter] = useState<ModalityFilter>("all");
   const [weightsFilter, setWeightsFilter] = useState<"all" | "open" | "closed">("all");
   const [sortBy, setSortBy] = useState<SortKey>("power");
+  const [timelineOrder, setTimelineOrder] = useState<"chronological" | "newest">("chronological");
   const [viewMode, setViewMode] = useState<"grid" | "timeline">("grid");
+  const activeSort = viewMode === "timeline" ? timelineOrder : sortBy;
   const [showTierGuide, setShowTierGuide] = useState(false);
 
   const [inspection, setInspection] = useState<{ model: AiModelCard; source?: DOMRect } | null>(null);
@@ -65,6 +70,8 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
       legendary: 0,
       epic: 0,
       rare: 0,
+      common: 0,
+      uncommon: 0,
       origin: 0,
     };
     for (const m of models) counts[m.tier] += 1;
@@ -108,7 +115,7 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
     });
 
     list.sort((a, b) => {
-      switch (sortBy) {
+      switch (activeSort) {
         case "aa": {
           const av = a.abilityScore ?? -1;
           const bv = b.abilityScore ?? -1;
@@ -146,7 +153,7 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
     providerFilter,
     modalityFilter,
     weightsFilter,
-    sortBy,
+    activeSort,
   ]);
 
   const comparedModels = useMemo(
@@ -192,19 +199,49 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
   return (
     <div className="vault">
       <header className="vault-header vault-wrap">
+        <div className="brand-bar">
+          <Image src="/modeldex.png" alt="ModelDex" width={54} height={54} priority />
+          <button type="button" onClick={() => {
+            const root = document.documentElement;
+            const theme = root.dataset.theme === "dark" ? "light" : "dark";
+            root.dataset.theme = theme;
+            try {
+              localStorage.setItem("modeldex-theme", theme);
+            } catch {
+              // Private browsing may disable storage.
+            }
+          }}>
+            <span className="to-dark"><Moon size={16} /> Dark mode</span>
+            <span className="to-light"><Sun size={16} /> Light mode</span>
+          </button>
+        </div>
         <div className="vault-title">
-          <div>
+          <div className="vault-intro">
             <h1>ModelDex</h1>
-            <p>AI model trading cards</p>
+            <p>Explore AI history in trading cards. Open a card for the story behind the model, or compare up to three side by side.</p>
+            <a href="#collection">Browse {models.length} cards <ArrowDown size={18} /></a>
           </div>
-          <div className="vault-set">
-            <Layers2 size={24} aria-hidden="true" />
-            <span>{models.length} cards in the set</span>
-          </div>
+          <svg className="vault-orbit" viewBox="-240 -166 480 332" aria-hidden="true">
+            <g transform="rotate(-21)">
+              <g fill="none" stroke="currentColor" strokeWidth="1.25">
+                {Array.from({ length: 72 }, (_, i) => (
+                  <ellipse key={i} cx={124 * Math.cos(i * Math.PI / 36)}
+                    cy={68 * Math.sin(i * Math.PI / 36)} rx="65" ry="58"
+                    transform={`rotate(${i * 5} ${124 * Math.cos(i * Math.PI / 36)} ${68 * Math.sin(i * Math.PI / 36)})`} />
+                ))}
+              </g>
+              <ellipse rx="228" ry="48" fill="none" stroke="#fa3485" strokeWidth="3" />
+              <circle cx="228" r="10" fill="var(--acid)" stroke="currentColor" strokeWidth="3" />
+            </g>
+            <path id="flare" d="M0 -42 Q3 -4 34 0 Q3 4 0 42 Q-3 4 -34 0 Q-3 -4 0 -42Z"
+              fill="var(--acid)" stroke="currentColor" strokeWidth="3" />
+            <use href="#flare" transform="translate(-172 -89) scale(.75)" />
+            <use href="#flare" transform="translate(165 96) scale(.5)" />
+          </svg>
         </div>
       </header>
 
-      <main className="vault-wrap vault-main">
+      <main id="collection" className="vault-wrap vault-main">
         <div className="collection-header">
           <h2>{viewMode === "grid" ? "The collection" : "Release timeline"}</h2>
           <div className="view-switch" role="group" aria-label="Collection view">
@@ -281,13 +318,24 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
             <option value="closed">Proprietary</option>
           </select>
 
-          <select aria-label="Sort models" value={sortBy} onChange={(event) => setSortBy(event.target.value as SortKey)}>
-            <option value="power">Tier &amp; power</option>
-            <option value="aa">AA Index</option>
+          <select
+            aria-label={viewMode === "timeline" ? "Timeline order" : "Sort models"}
+            value={activeSort}
+            onChange={(event) => {
+              const order = event.target.value;
+              if (viewMode === "timeline") {
+                setTimelineOrder(order === "newest" ? "newest" : "chronological");
+              } else {
+                setSortBy(order as SortKey);
+              }
+            }}
+          >
+            {viewMode === "grid" && <option value="power">Tier &amp; power</option>}
+            {viewMode === "grid" && <option value="aa">AA Index</option>}
             <option value="chronological">Oldest first</option>
             <option value="newest">Newest first</option>
-            <option value="context">Context window</option>
-            <option value="price">Lowest API price</option>
+            {viewMode === "grid" && <option value="context">Context window</option>}
+            {viewMode === "grid" && <option value="price">Lowest API price</option>}
           </select>
         </div>
 
@@ -323,7 +371,7 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
       </main>
 
       <footer className="vault-wrap vault-footer">
-        <a href="https://icons.lobehub.com/">Provider logos from LobeHub Icons</a>
+        ModelDex tiers use the saved OpenRouter catalog and its Artificial Analysis scores. · <a href="https://icons.lobehub.com/">Provider logos from LobeHub Icons</a>
       </footer>
 
       <ModelInspectorModal

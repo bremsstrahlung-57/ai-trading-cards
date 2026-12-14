@@ -1,4 +1,4 @@
-export type CardTier = "mythic" | "legendary" | "epic" | "rare" | "origin";
+export type CardTier = "mythic" | "legendary" | "epic" | "rare" | "uncommon" | "common" | "origin";
 
 export type ProviderId =
   | "openai"
@@ -14,6 +14,9 @@ export type ProviderId =
   | "minimax"
   | "nvidia"
   | "cohere"
+  | "liquid"
+  | "stepfun"
+  | "upstage"
   | "amazon";
 
 export type EraId = "genesis" | "multimodal" | "reasoning" | "frontier";
@@ -57,7 +60,7 @@ export interface AiModelCard {
   maxOutputTokens: number | null;
   parameters: string;
   parametersBillions: number | null;
-  architectureType: "Dense" | "MoE" | "Hybrid" | "Transformer" | "Proprietary";
+  architectureType: "Dense" | "MoE" | "Hybrid" | "Transformer" | "Proprietary" | "Unknown";
   inputModalities: string[];
   outputModalities: string[];
   isMultimodal: boolean;

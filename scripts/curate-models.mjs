@@ -8,7 +8,35 @@ const OUT_PATH = path.join(ROOT, "src", "data", "models.json");
 const raw = JSON.parse(fs.readFileSync(RAW_PATH, "utf8")).data;
 const byId = new Map(raw.map((m) => [m.id, m]));
 
+// Released after the saved catalog. Use the catalog once it includes this model.
+// https://developers.openai.com/api/docs/models/gpt-6.3-astra
+// https://openrouter.ai/openai/gpt-6.3-astra (Artificial Analysis, Max)
+const astraId = "openai/gpt-6.3-astra";
+if (!byId.has(astraId)) {
+  byId.set(astraId, {
+    description: "GPT-6.3 Astra can check code against project conventions, refine visual designs and carry reasoning across tool calls during research. Its benchmark scores here use Max reasoning effort.",
+    context_length: 1050000,
+    top_provider: { max_completion_tokens: 128000 },
+    architecture: { input_modalities: ["file", "image", "text", "audio"], output_modalities: ["text"] },
+    reasoning: { default_enabled: true },
+    pricing: { prompt: "0.000008", completion: "0.00004" },
+    benchmarks: {
+      artificial_analysis: {
+        intelligence_index: 64,
+        finance_and_accounting_index: 61,
+        strategy_and_ops_index: 63,
+        legal_index: 58,
+        engineering_index: 68,
+        economics_index: 62,
+      },
+    },
+  });
+}
+
 const PROVIDER_META = {
+  liquid: { id: "liquid", label: "Liquid AI" },
+  upstage: { id: "upstage", label: "Upstage" },
+  stepfun: { id: "stepfun", label: "StepFun" },
   openai: { id: "openai", label: "OpenAI" },
   anthropic: { id: "anthropic", label: "Anthropic" },
   google: { id: "google", label: "Google DeepMind" },
@@ -472,6 +500,21 @@ const HISTORICAL_MODELS = [
  * and clean display names where OpenRouter metadata omits them.
  */
 const OPENROUTER_CURATION = [
+  {
+    id: "liquid/lfm-3-1.7b", name: "LFM3-1.7B", era: "frontier",
+    parameters: "1.7B", parametersBillions: 1.7, architectureType: "Unknown",
+    highlights: ["Tool calling", "Structured outputs"],
+  },
+  {
+    id: "upstage/solar-pro4", name: "Solar Pro 4", era: "frontier",
+    parameters: "Unknown", parametersBillions: null, architectureType: "Unknown",
+    highlights: ["Office productivity", "Agent workflows"],
+  },
+  {
+    id: "stepfun/step-5-preview", name: "Step 5 Preview", era: "frontier",
+    parameters: "600B (27B active)", parametersBillions: 600, architectureType: "MoE",
+    highlights: ["Software engineering", "Image and video input"],
+  },
   // OpenAI
   {
     id: "openai/gpt-3.5-turbo-0613",
@@ -592,6 +635,35 @@ const OPENROUTER_CURATION = [
     highlights: ["1.05M Context", "Design Arena Star", "Reasoning"],
   },
   {
+    id: "openai/gpt-5.6-sol",
+    name: "GPT-5.6 Sol",
+    era: "frontier",
+    forceTier: "legendary",
+    tierReason: "ModelDex flagship selection for the GPT-5.6 series",
+    parameters: "Undisclosed",
+    parametersBillions: null,
+    architectureType: "Proprietary",
+    highlights: ["Multi-step coding", "Command-line tasks"],
+  },
+  {
+    id: "openai/gpt-5.6-luna",
+    name: "GPT-5.6 Luna",
+    era: "frontier",
+    parameters: "Undisclosed",
+    parametersBillions: null,
+    architectureType: "Proprietary",
+    highlights: ["High-volume chat", "Classification"],
+  },
+  {
+    id: "openai/gpt-6-luna",
+    name: "GPT-6 Luna",
+    era: "frontier",
+    parameters: "Undisclosed",
+    parametersBillions: null,
+    architectureType: "Proprietary",
+    highlights: ["Low latency", "Classification"],
+  },
+  {
     id: "openai/gpt-6-sol",
     name: "GPT-6 Sol",
     releaseDate: "2026-07-15",
@@ -656,7 +728,29 @@ const OPENROUTER_CURATION = [
     highlights: ["OpenAI Apex", "AA 62.2", "1.05M Context"],
   },
 
+  {
+    id: astraId,
+    name: "GPT-6.3 Astra",
+    releaseDate: "2026-12-11",
+    era: "frontier",
+    parameters: "Undisclosed",
+    parametersBillions: null,
+    architectureType: "Proprietary",
+    highlights: ["Visual design", "Research", "Audio input"],
+  },
+
   // Anthropic
+  {
+    id: "anthropic/claude-sonnet-4.6",
+    name: "Claude Sonnet 4.6",
+    era: "frontier",
+    forceTier: "epic",
+    tierReason: "ModelDex coding and agent selection in the Sonnet series",
+    parameters: "Undisclosed",
+    parametersBillions: null,
+    architectureType: "Proprietary",
+    highlights: ["Codebase navigation", "Iterative development"],
+  },
   {
     id: "anthropic/claude-opus-4.1",
     name: "Claude Opus 4.1",
@@ -1302,7 +1396,8 @@ function computeTierFromAA(aa, entry, rawModel) {
     if (aa >= 54) return "mythic";
     if (aa >= 35) return "legendary";
     if (aa >= 20) return "epic";
-    return "rare";
+    if (aa >= 15) return "rare";
+    return aa >= 10 ? "uncommon" : "common";
   }
   return "rare";
 }
@@ -1313,7 +1408,7 @@ function computeTierReason(tier, aa, entry) {
     if (tier === "mythic") return `Mythic S-Tier — AA Intelligence Index ${aa} (>= 54 frontier apex)`;
     if (tier === "legendary") return `Legendary A-Tier — AA Intelligence Index ${aa} (35–53.9 flagship class)`;
     if (tier === "epic") return `Epic B-Tier — AA Intelligence Index ${aa} (20–34.9 powerhouse)`;
-    return `Rare C-Tier — AA Intelligence Index ${aa} (< 20 efficient/specialized)`;
+    return `ModelDex ${tier} tier · AA Intelligence Index ${aa}`;
   }
   return "Curated milestone model";
 }
@@ -1329,14 +1424,22 @@ function computePowerRating(aa, contextLength, isMultimodal, isReasoning, tier) 
   return tierBase[tier] ?? 50;
 }
 
-function cleanDescription(desc) {
-  if (!desc) return "";
-  // Strip markdown links like [Model](https://...) -> Model and take crisp 1-2 sentences
-  const plain = desc.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim();
-  if (plain.length <= 240) return plain;
-  const cut = plain.slice(0, 237);
-  const lastDot = cut.lastIndexOf(". ");
-  return lastDot > 120 ? cut.slice(0, lastDot + 1) : cut + "...";
+// The snapshot ends mid-sentence for these five models.
+const summaries = {
+  "openai/gpt-4": "GPT-4 is a multimodal language model that uses broad general knowledge and reasoning to solve complex problems.",
+  "meta-llama/llama-4-maverick": "Meta’s multimodal Maverick uses a mixture of 128 experts and activates 17 billion parameters per forward pass.",
+  "anthropic/claude-fable-5.1": "Claude Fable 5.1 focuses on long-running agent workflows, code refactoring and knowledge work.",
+  "meta/muse-ember": "Meta designed Muse Ember for reasoning and repeated agent tasks such as tool calls, coding subtasks and routing.",
+  "google/gemini-4-hydrogen": "Gemini 4 Hydrogen targets high-throughput agent workflows, coding and routing between models.",
+};
+
+function cleanDescription(model) {
+  if (summaries[model.id]) return summaries[model.id];
+  const plain = model.description.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim();
+  if (!plain.endsWith("...")) return plain;
+  const end = plain.lastIndexOf(". ");
+  if (end < 0) throw new Error(`Missing complete description for ${model.id}`);
+  return plain.slice(0, end + 1);
 }
 
 const curated = [];
@@ -1405,7 +1508,7 @@ for (const entry of OPENROUTER_CURATION) {
     era: entry.era,
     tier,
     tierReason: computeTierReason(tier, aa, entry),
-    description: cleanDescription(m.description),
+    description: cleanDescription(m),
     abilityScore: aa,
     powerRating: computePowerRating(aa, m.context_length, isMultimodal, isReasoning, tier),
     contextLength: m.context_length,
