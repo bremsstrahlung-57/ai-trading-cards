@@ -429,7 +429,7 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
       </main>
 
       <footer className="vault-wrap vault-footer">
-        ModelDex assigns tiers. Benchmark scores come from Artificial Analysis via OpenRouter. · <a href="https://icons.lobehub.com/">Provider logos from LobeHub Icons</a>
+        ModelDex assigns tiers. Benchmark scores come from Artificial Analysis via OpenRouter. · Logos from providers, <a href="https://icons.lobehub.com/">LobeHub Icons</a> and <a href="https://huggingface.co/">Hugging Face profiles</a>
         {" · "}<a href="https://github.com/bremsstrahlung-57/ai-trading-cards">View on GitHub</a>
       </footer>
 

@@ -1,12 +1,26 @@
-import { PROVIDER_THEMES } from "@/lib/model-utils";
 import Image from "next/image";
-import type { AiModelCard } from "@/types/model";
+import type { AiModelCard, ProviderId } from "@/types/model";
+
+const logoFormats: Partial<Record<ProviderId, string>> = {
+  inclusionai: "svg",
+  stepfun: "svg",
+  liquid: "svg",
+  upstage: "avif",
+};
 
 export function ProviderLogo({ model, size }: { model: AiModelCard; size: number }) {
-  if (["stepfun", "liquid", "upstage"].includes(model.provider)) {
-    return <span className="lab-mark" style={{ fontSize: size / 2 }} aria-hidden="true">{PROVIDER_THEMES[model.provider].short}</span>;
-  }
-  return <Image src={`/logos/${model.provider}.png`} alt={model.providerLabel} width={size} height={size} unoptimized />;
+  const isAvatar = ["tencent", "xiaomi", "thinkingmachines", "ifm", "reflection"].includes(model.provider);
+  return (
+    <Image
+      src={`/logos/${model.provider}.${logoFormats[model.provider] ?? "png"}`}
+      alt={model.providerLabel}
+      className={isAvatar ? "provider-avatar" : undefined}
+      data-provider={model.provider}
+      width={size}
+      height={size}
+      unoptimized
+    />
+  );
 }
 
 export function ModelArtwork({ model }: { model: AiModelCard }) {

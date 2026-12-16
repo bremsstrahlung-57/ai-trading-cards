@@ -222,6 +222,10 @@ button { cursor: pointer; }
 .timeline-tier { padding: 2px 6px; background: var(--tier-color); border-radius: 2px; font-size: .75rem; font-weight: 700; }
 .timeline-entry-title { display: flex; align-items: center; gap: 10px; }
 .timeline-entry-title img { flex-shrink: 0; object-fit: contain; }
+.timeline-entry-title img:is([data-provider="stepfun"], [data-provider="liquid"], [data-provider="upstage"]) { width: 72px; }
+[data-theme="dark"] .timeline-entry-title img:is([data-provider="stepfun"], [data-provider="liquid"], [data-provider="upstage"], [data-provider="inclusionai"]) {
+  filter: invert(1);
+}
 .timeline-entry-title p { color: var(--muted); font-size: .75rem; }
 .timeline-entry-title button {
   display: inline-flex;
@@ -435,7 +439,12 @@ button { cursor: pointer; }
   box-shadow: 0 0 0 2px currentColor, 0 0 32px currentColor;
 }
 .card-portrait-logo img { width: 70px; height: 70px; object-fit: contain; }
-.card-portrait-logo .lab-mark { background: none; color: #171829; }
+.provider-avatar { border-radius: 50%; }
+.provider-avatar[data-provider="ifm"] {
+  /* fixed: the outer dots need space inside the circular frame. */
+  background: white;
+  padding: 4px;
+}
 .card-edition {
   padding: 0 10px;
   background: var(--tier-color);
@@ -668,7 +677,6 @@ button { cursor: pointer; }
 .model-source { width: fit-content; color: var(--accent); font-size: .85rem; font-weight: 750; margin-top: 10px; text-decoration: underline; }
 [data-tier="common"] { --tier-color: #d0d4df; }
 [data-tier="uncommon"] { --tier-color: #8be4be; }
-.lab-mark { position: relative; background: var(--paper); color: var(--foreground); font: 900 1em var(--body); letter-spacing: -.08em; padding: .12em; }
 .console-ui {
   --color-white: var(--foreground);
   --color-slate-200: var(--foreground);

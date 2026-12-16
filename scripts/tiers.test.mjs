@@ -21,3 +21,29 @@ test("only titled Origins override their power tier in the catalog", () => {
   assert.equal(gpt4.originTitle, "The Architect");
   assert.equal(powerTier(gpt4.powerRating).id, "epic");
 });
+
+test("the new releases have distinct cards and benchmark scores", () => {
+  const scores = {
+    "meta/muse-wonder-full": 50,
+    "minimax/minimax-m4": 47,
+    "z-ai/glm-5.4": 42,
+    "meta/muse-ember-1.1": 41,
+    "amazon/ergo-1.0": 38,
+    "tencent/hy4": 35,
+    "inclusionai/ling-3.2-flash": 33,
+    "thinkingmachines/inkling-2-small": 31,
+    "xiaomi/mimo-v2.6-pro": 30,
+    "qwen/qwen4-35b-a3b": 25,
+    "upstage/solar-mini-4-5": 24,
+    "ifm/k2-horizon-375b-a23b": 18,
+    "reflection/beam-1.0-501b-a23b": 18,
+  };
+  const cards = new Map(models.map(model => [model.id, model]));
+  assert.equal(cards.size, models.length);
+  for (const [id, score] of Object.entries(scores)) {
+    const card = cards.get(id);
+    assert.ok(card, id);
+    assert.equal(Math.round(card.abilityScore), score, id);
+    assert.equal(card.aaBenchmarks.intelligence, card.abilityScore, id);
+  }
+});

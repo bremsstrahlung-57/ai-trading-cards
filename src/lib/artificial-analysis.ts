@@ -1,5 +1,18 @@
 // Model names and OpenRouter IDs do not reliably match Artificial Analysis URLs.
 const modelPages: Record<string, string> = {
+  "tencent/hy4": "tencent-hy4",
+  "xiaomi/mimo-v2.6-pro": "mimo-v2-6-pro",
+  "z-ai/glm-5.4": "glm-5-4",
+  "thinkingmachines/inkling-2-small": "inkling-2-small",
+  "meta/muse-wonder-full": "muse-wonder-full",
+  "minimax/minimax-m4": "minimax-m4",
+  "meta/muse-ember-1.1": "muse-ember-1-1",
+  "amazon/ergo-1.0": "amazon-ergo",
+  "inclusionai/ling-3.2-flash": "ling-3-2-flash",
+  "qwen/qwen4-35b-a3b": "qwen4-35b-a3b",
+  "upstage/solar-mini-4-5": "solar-mini-4-5",
+  "ifm/k2-horizon-375b-a23b": "k2-horizon-375b-a23b",
+  "reflection/beam-1.0-501b-a23b": "reflection-beam",
   "openai/gpt-3.5-turbo-0613": "gpt-3-5-turbo-0613",
   "meta/llama-1-65b": "llama-65b",
   "openai/gpt-4": "gpt-4",

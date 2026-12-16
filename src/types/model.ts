@@ -1,6 +1,12 @@
 export type CardTier = "mythic" | "legendary" | "epic" | "rare" | "uncommon" | "common" | "origin";
 
 export type ProviderId =
+  | "tencent"
+  | "xiaomi"
+  | "thinkingmachines"
+  | "inclusionai"
+  | "ifm"
+  | "reflection"
   | "openai"
   | "anthropic"
   | "google"
@@ -75,5 +81,5 @@ export interface AiModelCard {
   aaBenchmarks: AABenchmarks | null;
   designArenaTop: DesignArenaScore[];
   highlights: string[];
-  source: "historical" | "openrouter";
+  source: "historical" | "openrouter" | "artificial-analysis";
 }

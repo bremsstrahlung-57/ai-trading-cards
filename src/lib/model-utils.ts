@@ -21,6 +21,12 @@ export interface ProviderTheme {
 }
 
 export const PROVIDER_THEMES: Record<ProviderId, ProviderTheme> = {
+  tencent: { id: "tencent", label: "Tencent", short: "HY", accent: "#3274f6", bgTint: "" },
+  xiaomi: { id: "xiaomi", label: "Xiaomi", short: "Mi", accent: "#ff6900", bgTint: "" },
+  thinkingmachines: { id: "thinkingmachines", label: "Thinking Machines", short: "TM", accent: "#686868", bgTint: "" },
+  inclusionai: { id: "inclusionai", label: "InclusionAI", short: "IN", accent: "#42a6fa", bgTint: "" },
+  ifm: { id: "ifm", label: "Institute of Foundation Models", short: "K2", accent: "#3044c8", bgTint: "" },
+  reflection: { id: "reflection", label: "Reflection", short: "R", accent: "#278747", bgTint: "" },
   openai: {
     id: "openai",
     label: "OpenAI",
