@@ -13,7 +13,7 @@ import {
   ArrowDown,
 } from "lucide-react";
 import type { AiModelCard, CardTier, ProviderId } from "@/types/model";
-import { PROVIDER_THEMES, TIER_META } from "@/lib/model-utils";
+import { PROVIDER_THEMES, TIER_META, TIER_ORDER } from "@/lib/model-utils";
 import { ModelCardGrid } from "./ModelCardGrid";
 import { ModelInspectorModal } from "./ModelInspectorModal";
 import { CompareDeckDrawer } from "./CompareDeckDrawer";
@@ -24,6 +24,7 @@ interface ModelVaultClientProps {
 }
 
 type SortKey =
+  | "collection"
   | "power"
   | "aa"
   | "chronological"
@@ -39,8 +40,6 @@ type ModalityFilter =
   | "file"
   | "imggen"
   | "reasoning";
-
-const TIER_ORDER: CardTier[] = ["mythic", "legendary", "epic", "rare", "uncommon", "common", "origin"];
 
 function fadeOnSwitch(element: HTMLElement | null) {
   if (element && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
@@ -91,7 +90,7 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
   const [providerFilter, setProviderFilter] = useState<ProviderId | "all">("all");
   const [modalityFilter, setModalityFilter] = useState<ModalityFilter>("all");
   const [weightsFilter, setWeightsFilter] = useState<"all" | "open" | "closed">("all");
-  const [sortBy, setSortBy] = useState<SortKey>("power");
+  const [sortBy, setSortBy] = useState<SortKey>("collection");
   const [timelineOrder, setTimelineOrder] = useState<"chronological" | "newest">("chronological");
   const [viewMode, setViewMode] = useState<"grid" | "timeline">("grid");
   const resultsRef = useRef<HTMLDivElement>(null);
@@ -150,6 +149,7 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
           m.parameters,
           m.description,
           m.tierReason,
+          m.originTitle,
           ...m.highlights,
         ]
           .join(" ")
@@ -178,15 +178,12 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
           const bp = b.pricingPerMillion?.input ?? 999999;
           return ap - bp;
         }
+        case "collection":
+          if (a.tier !== b.tier)
+            return TIER_ORDER.indexOf(a.tier) - TIER_ORDER.indexOf(b.tier);
+          return b.powerRating - a.powerRating || a.releaseDate.localeCompare(b.releaseDate);
         case "power":
-        default: {
-          const tDiff =
-            TIER_META[b.tier].rankOrder - TIER_META[a.tier].rankOrder;
-          if (tDiff !== 0) return tDiff;
-          if (b.powerRating !== a.powerRating)
-            return b.powerRating - a.powerRating;
-          return b.releaseDate.localeCompare(a.releaseDate);
-        }
+          return b.powerRating - a.powerRating || b.releaseDate.localeCompare(a.releaseDate);
       }
     });
 
@@ -235,7 +232,7 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
     setProviderFilter("all");
     setModalityFilter("all");
     setWeightsFilter("all");
-    setSortBy("power");
+    setSortBy("collection");
   }
 
   const hasActiveFilters = Boolean(
@@ -334,7 +331,7 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
           <dl className="tier-guide">
             <div className="tier-intro">
               <dt>How we choose tiers</dt>
-              <dd>We weigh how widely a model influenced everyday use, what it made accessible and how it performed for its time. A higher AA Index or power rating alone does not earn a rarer card.</dd>
+              <dd>Power sets each model’s tier. Collection puts Origins first for their historical impact. Choose Power ranking to sort all cards by score, including Origins.</dd>
             </div>
             {TIER_ORDER.map((tier) => (
               <div key={tier}>
@@ -387,7 +384,8 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
               }
             }}
           >
-            {viewMode === "grid" && <option value="power">Tier &amp; power</option>}
+            {viewMode === "grid" && <option value="collection">Collection</option>}
+            {viewMode === "grid" && <option value="power">Power ranking</option>}
             {viewMode === "grid" && <option value="aa">AA Index</option>}
             <option value="chronological">Oldest first</option>
             <option value="newest">Newest first</option>
@@ -413,6 +411,7 @@ export function ModelVaultClient({ models }: ModelVaultClientProps) {
             </div>
           ) : viewMode === "grid" ? (
             <ModelCardGrid
+              featureOrigins={activeSort === "collection"}
               models={filtered}
               comparedIds={comparedSet}
               onToggleCompare={toggleCompare}

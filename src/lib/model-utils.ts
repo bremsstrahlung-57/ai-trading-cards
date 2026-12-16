@@ -1,96 +1,16 @@
 import type { AiModelCard, CardTier, EraId, ProviderId } from "@/types/model";
 
-export interface TierMeta {
-  id: CardTier;
-  label: string;
-  rankCode: string;
-  rankOrder: number;
-  ruleSummary: string;
-  badgeClass: string;
-  borderGradient: string;
-  glowColor: string;
-  accentHex: string;
-  holo: boolean;
-}
+import { powerBands } from "./tiers.mjs";
 
-export const TIER_META: Record<CardTier, TierMeta> = {
-  mythic: {
-    id: "mythic",
-    label: "Mythic",
-    rankCode: "S-TIER",
-    rankOrder: 7,
-    ruleSummary: "A turning point that changed how people use AI across many fields.",
-    badgeClass:
-      "bg-gradient-to-r from-amber-300 via-fuchsia-300 to-cyan-300 text-slate-950 font-black shadow-[0_0_14px_rgba(251,191,36,0.45)]",
-    borderGradient:
-      "from-amber-300/90 via-fuchsia-400/85 to-cyan-300/90",
-    glowColor: "rgba(251, 191, 36, 0.28)",
-    accentHex: "#fbbf24",
-    holo: true,
-  },
-  legendary: {
-    id: "legendary",
-    label: "Legendary",
-    rankCode: "A-TIER",
-    rankOrder: 6,
-    ruleSummary: "Landmark releases that set a standard for a whole category.",
-    badgeClass:
-      "bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-extrabold shadow-[0_0_12px_rgba(245,158,11,0.35)]",
-    borderGradient: "from-amber-400/85 via-orange-400/80 to-yellow-300/80",
-    glowColor: "rgba(245, 158, 11, 0.22)",
-    accentHex: "#f59e0b",
-    holo: true,
-  },
-  epic: {
-    id: "epic",
-    label: "Epic",
-    rankCode: "B-TIER",
-    rankOrder: 5,
-    ruleSummary: "Standouts for a major advance in capability, access or cost.",
-    badgeClass:
-      "bg-gradient-to-r from-cyan-400 to-indigo-400 text-slate-950 font-extrabold",
-    borderGradient: "from-cyan-400/75 via-sky-400/70 to-indigo-500/75",
-    glowColor: "rgba(56, 189, 248, 0.20)",
-    accentHex: "#38bdf8",
-    holo: false,
-  },
-  rare: {
-    id: "rare",
-    label: "Rare",
-    rankCode: "C-TIER",
-    rankOrder: 4,
-    ruleSummary: "Notable releases with a distinctive contribution to their model family.",
-    badgeClass:
-      "bg-gradient-to-r from-emerald-400 to-teal-400 text-slate-950 font-bold",
-    borderGradient: "from-emerald-400/65 via-teal-400/55 to-slate-500/60",
-    glowColor: "rgba(52, 211, 153, 0.16)",
-    accentHex: "#34d399",
-    holo: false,
-  },
-  uncommon: {
-    id: "uncommon", label: "Uncommon", rankCode: "D-TIER", rankOrder: 3,
-    ruleSummary: "Focused improvements for a particular task or audience.",
-    badgeClass: "", borderGradient: "", glowColor: "transparent", accentHex: "#8be4be", holo: false,
-  },
-  common: {
-    id: "common", label: "Common", rankCode: "E-TIER", rankOrder: 2,
-    ruleSummary: "Everyday options and smaller steps within an established line.",
-    badgeClass: "", borderGradient: "", glowColor: "transparent", accentHex: "#d0d4df", holo: false,
-  },
-  origin: {
-    id: "origin",
-    label: "Origin",
-    rankCode: "GENESIS",
-    rankOrder: 1,
-    ruleSummary: "Early milestones in model families and techniques, outside the rarity scale.",
-    badgeClass:
-      "bg-gradient-to-r from-stone-200 via-amber-200 to-amber-400 text-stone-950 font-extrabold",
-    borderGradient: "from-amber-200/70 via-stone-400/65 to-amber-700/75",
-    glowColor: "rgba(214, 179, 120, 0.20)",
-    accentHex: "#d6b378",
-    holo: false,
-  },
-};
+export const TIER_ORDER: CardTier[] = ["origin", ...powerBands.map(band => band.id)];
+
+export const TIER_META = Object.fromEntries([
+  ["origin", { label: "Origin", ruleSummary: "A lasting honor for models that changed how people build or use AI." }],
+  ...powerBands.map(({ id, label, min }, index) => {
+    const max = index === 0 ? 100 : powerBands[index - 1].min - 1;
+    return [id, { label, ruleSummary: `Power ${min}–${max}` }];
+  }),
+]) as Record<CardTier, { label: string; ruleSummary: string }>;
 
 export interface ProviderTheme {
   id: ProviderId;

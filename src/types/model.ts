@@ -52,6 +52,7 @@ export interface AiModelCard {
   year: number;
   era: EraId;
   tier: CardTier;
+  originTitle?: string;
   tierReason: string;
   description: string;
   abilityScore: number | null;

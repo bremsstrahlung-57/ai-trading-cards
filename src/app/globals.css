@@ -1,10 +1,14 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f2f1f7;
+:root, .trading-card {
   --foreground: #151329;
   --paper: #fffefa;
   --muted: #514e63;
+  --focus-ring: #3355d8;
+}
+
+:root {
+  --background: #f2f1f7;
   --line: #151329;
   --accent: #096548;
   --acid: #bcff64;
@@ -59,7 +63,7 @@ body {
   font-family: var(--body);
 }
 button { cursor: pointer; }
-.vault :focus-visible { outline: 3px solid #3355d8; outline-offset: 3px; }
+.vault :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 .vault { padding-bottom: 8rem; }
 .vault-wrap { width: min(100% - 48px, 1320px); margin-inline: auto; }
 
@@ -299,14 +303,37 @@ button { cursor: pointer; }
   overflow-anchor: none;
 }
 
-[data-tier="mythic"] { --tier-color: #ef9cce; }
+.origins-header { display: flex; align-items: center; gap: 8px; }
+.origins-header h3, .power-heading { font: 800 1.15rem var(--display); letter-spacing: -.04em; }
+.origins-header h3 { flex: 1; }
+.origins-header button { padding: 7px; border: 1px solid var(--line); border-radius: 50%; }
+.origins-header button:hover { background: #ffeab5; color: #131527; }
+.card-grid.origin-row {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% + 26px) / var(--card-columns) - 26px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 8px;
+  padding: 12px 8px 20px;
+  margin-inline: -8px;
+  scrollbar-width: thin;
+}
+.origin-row .trading-card-slot { scroll-snap-align: start; }
+.power-heading { margin: 24px 0 18px; }
+@media (max-width: 704px) {
+  .origins { max-width: 454px; margin-inline: auto; }
+}
+[data-tier="mythic"] { --tier-color: #ff8599; }
 [data-tier="legendary"] { --tier-color: #ffd769; }
-[data-tier="epic"] { --tier-color: #bdb9f5; }
-[data-tier="rare"] { --tier-color: #9edce9; }
-[data-tier="origin"] { --tier-color: #c8d6ac; }
+[data-tier="epic"] { --tier-color: #c5a4ff; }
+[data-tier="rare"] { --tier-color: #90caff; }
+[data-tier="origin"] { --tier-color: #ffeab5; }
 
 .trading-card-slot { min-width: 0; container-type: inline-size; }
 .trading-card {
+  color-scheme: light;
+  color: var(--foreground);
   --rim: linear-gradient(135deg, var(--tier-color), #fffc, var(--tier-color) 42%, #393550, var(--tier-color));
   --stock: color-mix(in srgb, var(--tier-color) 23%, var(--paper));
   position: relative;
@@ -321,16 +348,35 @@ button { cursor: pointer; }
   box-shadow: 0 0 0 2px #121321, inset 0 0 0 1.5px #171829, 0 5px 0 #121321, 0 10px 18px #14142820;
 }
 [data-tier="mythic"].trading-card {
-  --rim: linear-gradient(122deg,#ff89c6, #ffe6a1, #91fff6, #bb99ff, #ff86ca, #fff7ad, #95ebff, #ea9aff);
+  --rim: linear-gradient(122deg,#8e0c36,#ff5471,#ffe7dc,#d51746,#7a0e3d,#ff708d,#fff2ce,#cb1239);
+}
+[data-tier="origin"].trading-card {
+  --rim: linear-gradient(122deg,#ab6d20,#ffe395,#fff,#b4f4ff,#fff8d4,#d49b39,#fff,#ffdbf3,#fff2ba);
+}
+.origin-title {
+  display: block;
+  margin-top: 4px;
+  font: 700 .83rem/1.1 var(--data);
+  letter-spacing: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  .origin-orbit {
+    /* fixed: rotate around the star even when the SVG view starts at negative coordinates. */
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: orbit 90s linear infinite;
+  }
+  .origin-row { scroll-behavior: smooth; }
 }
 [data-tier="legendary"].trading-card {
   --rim: linear-gradient(122deg,#995316,#ffd066,#fffadc,#e6a635,#9c5418,#ffdd80,#fffbd5,#d89429);
 }
-.trading-card:is([data-tier="mythic"],[data-tier="legendary"]) {
+.trading-card:is([data-tier="origin"],[data-tier="mythic"],[data-tier="legendary"]) {
   background-size: 100% 100%, 210% 100%;
   background-position: center, var(--shine, 35%) center;
 }
-.trading-card:is([data-tier="mythic"],[data-tier="legendary"]) .card-portrait::after {
+.trading-card:is([data-tier="origin"],[data-tier="mythic"],[data-tier="legendary"]) .card-portrait::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -647,6 +693,7 @@ button { cursor: pointer; }
   --paper: #18202b;
   --foreground: #f1f5fc;
   --muted: #b6c3d3;
+  --focus-ring: #ff91cc;
   --line: #415064;
   --mast: #202c42;
   --accent: var(--acid);
@@ -656,14 +703,10 @@ button { cursor: pointer; }
 [data-theme="dark"] .vault-intro a,
 [data-theme="dark"] .timeline-tier,
 [data-theme="dark"] .console-tier { color: #151329; }
-[data-theme="dark"] .trading-card { --stock: color-mix(in srgb, var(--tier-color) 6%, #10161e); }
-[data-theme="dark"] .card-stats div:first-child dd { color: var(--tier-color); }
 [data-theme="dark"] .vault-title { box-shadow: 4px 4px #05070d; border-color: #536079; }
 [data-theme="dark"] .vault-orbit { color: #aab7ff; }
 [data-theme="dark"] .vault-intro a { box-shadow: 3px 3px #05070d; }
-[data-theme="dark"] .card-compare:is(:hover, [aria-pressed="true"]) { color: #151329; background: var(--acid); }
 [data-theme="dark"] .selection-group { --selection-fill: #394969; }
-[data-theme="dark"] .vault :focus-visible { outline-color: #ff91cc; }
 @media (max-width: 940px) {
   .tier-filters { flex-wrap: wrap; overflow: visible; }
 }

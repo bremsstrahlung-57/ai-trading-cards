@@ -6,7 +6,7 @@ Browse AI models as trading cards, follow releases on a timeline and compare up 
 
 ## Understanding the cards
 
-- **Tiers** reflect editorial judgments about influence, accessibility and capability at release. Origin groups early milestones separately.
+- **Tiers** follow power scores. Collection shows selected Origin cards first to honor their historical influence. Power ranking sorts every card by score, including Origins.
 - **Power** is a ModelDex rating. It uses a benchmark score and capability bonuses when available, or a curated estimate otherwise.
 - **AA Index** refers to the Artificial Analysis Intelligence Index. A dash means the score is unavailable in this catalog.
 

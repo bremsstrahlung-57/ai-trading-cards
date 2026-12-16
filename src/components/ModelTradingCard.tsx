@@ -1,5 +1,6 @@
 "use client";
 
+import { powerTier } from "@/lib/tiers.mjs";
 import type { PointerEvent } from "react";
 import { Brain, Check, Eye, FileText, Film, Image as ImageIcon, Mic, Plus } from "lucide-react";
 import type { AiModelCard } from "@/types/model";
@@ -56,14 +57,16 @@ export function ModelTradingCard({ model, isCompared, onToggleCompare, onInspect
           <span className="card-number">#{model.cardNumber}</span>
         </div>
 
-        <h3 className="card-name">{model.name}</h3>
+        <h3 className="card-name">{model.name}
+          {model.originTitle && <span className="origin-title">{model.originTitle}</span>}
+        </h3>
         <ModelArtwork model={model} />
         <div className="card-edition">
-          <span className="card-tier" title={tier.ruleSummary}>{tier.label}</span>
+          <span className="card-tier" title={tier.ruleSummary}>{model.originTitle && "✦ "}{tier.label}</span>
           <span>{model.year}{model.isOpenWeight && " · Open weight"}</span>
         </div>
         <dl className="card-stats">
-          <div><dt>Power</dt><dd>{model.powerRating}</dd></div>
+          <div><dt>Power{model.originTitle && ` · ${powerTier(model.powerRating).label}`}</dt><dd>{model.powerRating}</dd></div>
           <div><dt>AA Index</dt><dd>{model.abilityScore?.toFixed(1) ?? "—"}</dd></div>
           <div><dt>Context</dt><dd>{formatContextWindow(model.contextLength)}</dd></div>
         </dl>

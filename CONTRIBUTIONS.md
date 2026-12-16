@@ -18,7 +18,7 @@ Create a branch for your change. Keep each pull request focused and describe wha
 1. Check the provider’s release notes or model documentation. Include source links in the pull request. Distinguish a model release from a batch endpoint or pricing variant.
 2. Edit `scripts/curate-models.mjs`. The script reads the OpenRouter snapshot in `output.json` and writes `src/data/models.json`. Keep manual corrections in the script so they survive regeneration.
 3. Use a stable model ID. Check the release date, modalities, token limits, pricing units and benchmark variant. Leave unavailable measurements unknown. If the AA Index is missing, explain the editorial power estimate.
-4. Choose a tier using the guide in the app. Write a short, complete `tierReason` for the card preview. Explain the model’s significance without inventing adoption figures.
+4. Power determines the tier automatically. Only add an `originTitle` for a major historical milestone. Write a short, complete `tierReason` for the card preview. Explain the model’s significance without inventing adoption figures.
 5. Verify the model page on Artificial Analysis before adding its URL slug to `src/lib/artificial-analysis.ts`. If there is no dedicated page, keep the directory fallback.
 6. Run `npm run curate` and review the generated changes. Card numbers follow release order. Include the generated catalog in the same pull request.
 

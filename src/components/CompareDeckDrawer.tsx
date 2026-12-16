@@ -1,5 +1,6 @@
 "use client";
 
+import { powerTier } from "@/lib/tiers.mjs";
 import { useState } from "react";
 import { ArrowLeftRight, ChevronDown, ChevronUp, Trash2, X } from "lucide-react";
 import type { AiModelCard } from "@/types/model";
@@ -122,7 +123,7 @@ export function CompareDeckDrawer({
                     return (
                       <td key={m.id} className="p-3">
                         <span className="console-tier" data-tier={m.tier}>
-                          {t.rankCode} · {t.label.toUpperCase()}
+                          {t.label}{m.originTitle && ` · ${powerTier(m.powerRating).label} power`}
                         </span>
                       </td>
                     );

@@ -75,7 +75,7 @@ const modelPages: Record<string, string> = {
   "meta/muse-wonder": "muse-wonder",
   "minimax/minimax-m3.1-flash": "minimax-m3-1-flash",
   "anthropic/claude-haiku-5.5": "claude-haiku-5-5",
-  "deepseek/deepseek-v4.1-flash-1017": "deepseek-v4-1-flash",
+  "deepseek/deepseek-v4.1-flash-1214": "deepseek-v4-1-flash",
   "anthropic/claude-sonnet-5.5": "claude-sonnet-5-5",
   "moonshotai/kimi-k3.1-pro": "kimi-k3-1-pro",
   "anthropic/claude-opus-5.5": "claude-opus-5-5",

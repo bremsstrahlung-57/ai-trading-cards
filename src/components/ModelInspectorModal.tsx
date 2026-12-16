@@ -1,5 +1,6 @@
 "use client";
 
+import { powerTier } from "@/lib/tiers.mjs";
 import { useLayoutEffect, useRef } from "react";
 import {
   Check,
@@ -112,7 +113,7 @@ export function ModelInspectorModal({
                 CARD #{model.cardNumber}
               </span>
               <span className="console-tier">
-                {tierMeta.label}
+                {tierMeta.label}{model.originTitle && ` · ${model.originTitle}`}
               </span>
             </div>
 
@@ -155,7 +156,7 @@ export function ModelInspectorModal({
           <div className="file-specs">
             <ModelArtwork model={model} />
             <dl className="file-scores">
-              <div><dt>Power / 100</dt><dd>{model.powerRating}</dd></div>
+              <div><dt>Power / 100{model.originTitle && ` · ${powerTier(model.powerRating).label}`}</dt><dd>{model.powerRating}</dd></div>
               <div><dt>AA Index</dt><dd>{model.abilityScore?.toFixed(1) ?? "—"}</dd></div>
             </dl>
 
@@ -239,8 +240,8 @@ export function ModelInspectorModal({
             <div className="file-section">
               <p className="text-base leading-relaxed text-slate-200">{model.description}</p>
               <details className="mt-3 text-sm">
-                <summary className="cursor-pointer font-bold">Why {tierMeta.label}?</summary>
-                <p className="mt-1 text-slate-300">{model.tierReason}</p>
+                <summary className="cursor-pointer font-bold">{model.originTitle ? "Origin story" : `Why ${tierMeta.label}?`}</summary>
+                <p className="mt-1 text-slate-300">{model.originTitle ? model.tierReason : tierMeta.ruleSummary}</p>
               </details>
               <div className="flex flex-wrap gap-x-5">
                 {model.source === "openrouter" && (
